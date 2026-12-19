@@ -56,3 +56,10 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
    - `sitemap.xml`, `robots.txt`, `llms.txt`
 5. 검색 등록: Google Search Console(HTML 파일 소유확인) · Bing Webmaster(XML 인증) · 네이버 서치어드바이저
    - 소유확인 파일: `google71d4176460fa91ba.html`, `BingSiteAuth.xml`
+
+## 이메일 포워딩 · 운영사 정보 (2026-12-19)
+
+- 포워딩: Forward Email 무료 플랜 — `info@ordermate.io.kr` → `ecoceo32@gmail.com` (catch-all)
+  - 가비아 DNS: `MX @` 10 `mx1.forwardemail.net.`, `MX @` 20 `mx2.forwardemail.net.`, `TXT @` `forward-email=ecoceo32@gmail.com`, `TXT @` `v=spf1 a include:spf.forwardemail.net -all`
+- 푸터·개인정보처리방침·llms.txt 운영사 정보: 글로벌씨엔에스 (Global CNS) · 대표 정주필 · 사업자등록번호 211-08-02448 · 통신판매업신고 제 2012-서울서초-1425호 · 서울특별시 서초구 강남대로 365, 1709호 (06621) · info@ordermate.io.kr
+- 로고: `assets/img/ordermate-logo-light.png`(헤더), `assets/img/ordermate-logo-dark.png`(푸터), 1052×391

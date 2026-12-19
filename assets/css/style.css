@@ -177,6 +177,11 @@ button {
   height: 38px;
   display: block;
 }
+.brand__logo {
+  display: block;
+  height: 44px;
+  width: auto;
+}
 .brand__text {
   display: flex;
   flex-direction: column;
@@ -1459,6 +1464,12 @@ body.nav-open .nav-toggle span:nth-child(3) {
   gap: 36px;
   padding: 56px 0 40px;
 }
+.footer-top--two {
+  grid-template-columns: 1.4fr 1.1fr;
+}
+.footer-brand .brand__logo {
+  height: 50px;
+}
 .footer-brand .brand__en {
   color: #fff;
 }
@@ -1500,6 +1511,14 @@ body.nav-open .nav-toggle span:nth-child(3) {
 .footer-ops p strong {
   color: #fff;
   font-weight: 700;
+}
+.footer-ops a {
+  color: #BCD0F5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-ops a:hover {
+  color: #fff;
 }
 .footer-link {
   background: none;
@@ -1817,6 +1836,9 @@ body.nav-open .nav-toggle span:nth-child(3) {
   .brand__mark {
     width: 34px;
     height: 34px;
+  }
+  .brand__logo {
+    height: 37px;
   }
   .brand__en {
     font-size: 17.5px;

@@ -20,6 +20,10 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
 | `assets/trade-03-contract.jpg` | 신뢰의 원칙 섹션 사진 — 수출 컨테이너선 (1200x750, 16:10) |
 | `assets/img/og-ordermate.png` | Open Graph 대표 이미지 (1200x630) |
 | `assets/img/favicon.svg`, `apple-touch-icon.png` | 파비콘 |
+| `blog/index.html` | 수출 인사이트 목록 (시드 3편 카드, 카테고리 필터, 상단 CTA) |
+| `blog/2026-k-beauty-export-strategy/index.html` | 시드 1 — K-뷰티 수출 전략 (국가·품목 전략) |
+| `blog/2026-k-food-global-buyer-guide/index.html` | 시드 2 — K-푸드 바이어가 찾는 품목 5가지 (국가·품목 전략) |
+| `blog/export-order-direct-deal-checklist/index.html` | 시드 3 — 수출 계약 성사를 가르는 5가지 기준 (수출 실무) |
 | `privacy/index.html` | 개인정보처리방침 |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | 검색·AI 크롤러 안내 |
 

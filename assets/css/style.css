@@ -330,21 +330,33 @@ body.nav-open .nav-toggle span:nth-child(3) {
   cursor: default;
 }
 
-/* ---------- hero ---------- */
+/* ---------- hero (full-bleed night runway · readability scrim) ---------- */
 .hero {
-  background: #FFFFFF;
-  border-bottom: 1px solid var(--line);
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(640px, 46vw, 1200px);
+  background-color: #0B172A;
+  /* Layer 1: directional deep-navy scrim — dense over the left copy column, clear on the right for the jet & runway lights */
+  /* Layer 2: subtle top/bottom vignette so the eyebrow and note stay crisp */
+  /* Layer 3: the night runway photograph (cover) */
+  background-image:
+    linear-gradient(90deg, rgba(11, 23, 42, 0.92) 0%, rgba(11, 23, 42, 0.88) 28%, rgba(11, 23, 42, 0.76) 44%, rgba(11, 23, 42, 0.60) 56%, rgba(11, 23, 42, 0.44) 66%, rgba(11, 23, 42, 0.28) 78%, rgba(11, 23, 42, 0.14) 92%, rgba(11, 23, 42, 0.10) 100%),
+    linear-gradient(180deg, rgba(11, 23, 42, 0.40) 0%, rgba(11, 23, 42, 0) 20%, rgba(11, 23, 42, 0) 74%, rgba(11, 23, 42, 0.34) 100%),
+    url("../img/hero-jumbo-night.jpg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 100% 100%, cover;
+  background-position: 0 0, 0 0, 50% 80%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #F1F5F9;
   overflow: hidden;
 }
 .hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 56px;
-  align-items: center;
-  padding: 64px 0 68px;
+  padding: 88px 0 92px;
 }
 .hero__copy {
   min-width: 0;
+  max-width: 720px;
 }
 .hero__eyebrow {
   display: inline-flex;
@@ -353,14 +365,15 @@ body.nav-open .nav-toggle span:nth-child(3) {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--ink);
+  color: #FF9A62;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
 }
 .hero__eyebrow::before {
   content: "";
   display: block;
   width: 32px;
   height: 2px;
-  background: var(--orange);
+  background: #FF9A62;
   flex: 0 0 auto;
 }
 .hero h1 {
@@ -369,18 +382,20 @@ body.nav-open .nav-toggle span:nth-child(3) {
   font-weight: 800;
   line-height: 1.28;
   letter-spacing: -0.03em;
-  color: var(--ink);
+  color: #FFFFFF;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 .hero__accent {
-  color: var(--orange-text);
+  color: #FFA06B;
 }
 .hero__lead {
   margin-top: 22px;
-  max-width: 620px;
+  max-width: 640px;
   font-size: clamp(15px, 1.2vw, 16.5px);
   line-height: 1.82;
-  color: var(--text-2);
+  color: #E2E8F0;
   font-weight: 400;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
 }
 .hero__actions {
   display: flex;
@@ -388,23 +403,36 @@ body.nav-open .nav-toggle span:nth-child(3) {
   gap: 12px;
   margin-top: 30px;
 }
+.hero .btn--primary {
+  background: #E86723;
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+.hero .btn--primary:hover {
+  background: #F47A34;
+  color: #FFFFFF;
+}
+.hero .btn--ghost {
+  background: rgba(11, 23, 42, 0.46);
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #FFFFFF;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.hero .btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+.hero a:focus-visible {
+  outline-color: #FFFFFF;
+}
 .hero__note {
   margin-top: 18px;
   font-size: 13px;
-  color: var(--muted);
+  color: #CBD5E1;
   letter-spacing: 0.01em;
-}
-.hero__media {
-  margin: 0;
-  min-width: 0;
-}
-.hero__media img {
-  width: 100%;
-  aspect-ratio: 5 / 4;
-  object-fit: cover;
-  object-position: 35% center;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
 }
 
 /* hero metrics — hairline 4-cell strip */
@@ -1597,9 +1625,6 @@ body.nav-open .nav-toggle span:nth-child(3) {
   .nav a {
     font-size: 14px;
   }
-  .hero__grid {
-    gap: 36px;
-  }
   .apply-grid {
     gap: 36px;
   }
@@ -1645,14 +1670,22 @@ body.nav-open .nav-toggle span:nth-child(3) {
   .header__actions {
     margin-left: auto;
   }
-  .hero__grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    padding: 48px 0 52px;
+  .hero {
+    display: block;
+    min-height: 0;
+    /* Mobile/tablet: one balanced dark veil over the whole copy block; jet and runway lights stay visible underneath */
+    background-image:
+      linear-gradient(180deg, rgba(11, 23, 42, 0.76) 0%, rgba(11, 23, 42, 0.72) 20%, rgba(11, 23, 42, 0.68) 40%, rgba(11, 23, 42, 0.66) 58%, rgba(11, 23, 42, 0.66) 78%, rgba(11, 23, 42, 0.78) 100%),
+      url("../img/hero-jumbo-night.jpg");
+    background-size: 100% 100%, cover;
+    background-position: 0 0, 74% 50%;
+    background-repeat: no-repeat;
   }
-  .hero__media img {
-    aspect-ratio: 16 / 10;
-    object-position: center;
+  .hero__grid {
+    padding: 52px 0 56px;
+  }
+  .hero__copy {
+    max-width: 640px;
   }
   .metrics {
     grid-template-columns: repeat(2, 1fr);
@@ -1821,8 +1854,10 @@ body.nav-open .nav-toggle span:nth-child(3) {
     height: 38px;
   }
   .hero__grid {
-    padding: 36px 0 40px;
-    gap: 24px;
+    padding: 40px 0 44px;
+  }
+  .hero__copy {
+    max-width: none;
   }
   .hero h1 {
     font-size: 27px;

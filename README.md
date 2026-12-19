@@ -14,7 +14,8 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
 | `assets/css/style.css` | 전체 스타일 (데이라이트 에디토리얼: 잉크 네이비 `#101E39` / 시그니처 오렌지 `#E86723` / 헤어라인 `#E2E6EC` / 오프화이트 `#F6F8FA`, 반응형) |
 | `assets/js/intake.js` | 공용 Google Apps Script 접수 웹앱(`homepage-intake`) 전송 헬퍼 |
 | `assets/js/site.js` | 모바일 메뉴, 현황판 필터, 문의하기 모달, FAQ 아코디언, 신청 폼 제출·대기번호 표시 |
-| `assets/day-hero-port.jpg` | 히어로 우측 항만 항공 사진 (1400x787, Pexels 실사) |
+| `assets/img/hero-jumbo-night.jpg` | 히어로 풀블리드 배경 — 밤 활주로 대한항공 점보제트 (1234×1275, 사용자 공유 이미지). 히어로는 이 사진 위에 딥 네이비 그라데이션 스크림: 데스크톱 좌→우 방향성, 모바일(≤960px) 상→하 밸런스 스크림 |
+| `assets/day-hero-port.jpg` | (이전 히어로) 항만 항공 사진 (1400x787, Pexels 실사) — 밤 활주로 히어로 교체로 현재 미사용(보관) |
 | `assets/trade-01-targets.jpg` | 지원 대상 섹션 사진 — 대한항공 화물기 (1200x750, 16:10) |
 | `assets/trade-02-logistics.jpg` | 운영 프로세스 섹션 사진 — 컨테이너 야적장·크레인 (1200x750, 16:10) |
 | `assets/trade-03-contract.jpg` | 신뢰의 원칙 섹션 사진 — 수출 컨테이너선 (1200x750, 16:10) |

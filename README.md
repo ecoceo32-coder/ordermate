@@ -11,12 +11,13 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
 | 경로 | 설명 |
 | --- | --- |
 | `index.html` | 메인 랜딩 (히어로 · 3대 지원 대상 · 이달의 오더 현황판 · 운영 프로세스 · 신뢰의 원칙 · FAQ · 무료 입점·판로 심사 신청 폼) |
-| `assets/css/style.css` | 전체 스타일 (딥 네이비 / 로열 블루 / 쿨 그레이 / 골드 포인트, 반응형) |
+| `assets/css/style.css` | 전체 스타일 (데이라이트 에디토리얼: 잉크 네이비 `#101E39` / 시그니처 오렌지 `#E86723` / 헤어라인 `#E2E6EC` / 오프화이트 `#F6F8FA`, 반응형) |
 | `assets/js/intake.js` | 공용 Google Apps Script 접수 웹앱(`homepage-intake`) 전송 헬퍼 |
 | `assets/js/site.js` | 모바일 메뉴, 현황판 필터, 문의하기 모달, FAQ 아코디언, 신청 폼 제출·대기번호 표시 |
-| `assets/hero-global-trade.png` | 히어로 배경 이미지 |
-| `assets/b2b-meeting.png` | 신뢰의 원칙 섹션 이미지 |
-| `assets/global-logistics.png` | 운영 프로세스 섹션 이미지 |
+| `assets/day-hero-port.jpg` | 히어로 우측 항만 항공 사진 (1400x787, Pexels 실사) |
+| `assets/trade-01-targets.jpg` | 지원 대상 섹션 사진 — 대한항공 화물기 (1200x750, 16:10) |
+| `assets/trade-02-logistics.jpg` | 운영 프로세스 섹션 사진 — 컨테이너 야적장·크레인 (1200x750, 16:10) |
+| `assets/trade-03-contract.jpg` | 신뢰의 원칙 섹션 사진 — 수출 컨테이너선 (1200x750, 16:10) |
 | `assets/img/og-ordermate.png` | Open Graph 대표 이미지 (1200x630) |
 | `assets/img/favicon.svg`, `apple-touch-icon.png` | 파비콘 |
 | `privacy/index.html` | 개인정보처리방침 |

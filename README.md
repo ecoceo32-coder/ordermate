@@ -3,8 +3,8 @@
 B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 공식 랜딩 페이지입니다.
 (엑스포메이트 패밀리 브랜드 / 운영: 글로벌씨엔에스 · 주식회사 ABB)
 
-- 라이브(현재): https://ecoceo32-coder.github.io/ordermate/
-- 예정 도메인: https://ordermate.io.kr/ (도메인 구매 후 연결)
+- 라이브(공식 도메인): https://ordermate.io.kr/ (GitHub Pages: `ecoceo32-coder/ordermate`, `main` 브랜치 루트)
+- 임시 주소: https://ecoceo32-coder.github.io/ordermate/ (CNAME 연결로 https://ordermate.io.kr/ 로 이동)
 
 ## 구성
 
@@ -44,15 +44,15 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
 - `robots.txt` (네이버 Yeti · AI 크롤러 허용), `sitemap.xml`, `llms.txt` 포함.
 - 도메인 연결 후 Google Search Console · 네이버 서치어드바이저 · Bing Webmaster 에 등록합니다.
 
-## 도메인 연결 (ordermate.io.kr)
+## 도메인 연결 (ordermate.io.kr) — 2026-12-19 완료
 
-1. 저장소 루트에 `CNAME` 파일 추가: 내용 `ordermate.io.kr`
-2. DNS 레코드
+1. 저장소 루트 `CNAME` 파일: `ordermate.io.kr`
+2. 가비아 DNS 레코드 (저장 완료: 2026-12-19 19:57)
    - `A` 레코드: `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `CNAME` 레코드: `www` → `ecoceo32-coder.github.io`
-3. GitHub 저장소 Settings → Pages → Custom domain 에 `ordermate.io.kr` 입력 후 Enforce HTTPS 체크
-4. 아래 파일의 URL 을 `https://ecoceo32-coder.github.io/ordermate/` → `https://ordermate.io.kr/` 로 일괄 교체
-   - `index.html` (canonical, og:url, og:image, twitter:image, JSON-LD)
-   - `privacy/index.html`
+   - `CNAME` 레코드: `www` → `ecoceo32-coder.github.io.`
+3. GitHub Pages: Custom domain `ordermate.io.kr`, Enforce HTTPS
+4. URL 일괄 교체 완료 (`https://ecoceo32-coder.github.io/ordermate/` → `https://ordermate.io.kr/`)
+   - `index.html` (canonical, og:url, og:image, twitter:image, JSON-LD), `privacy/index.html`
    - `sitemap.xml`, `robots.txt`, `llms.txt`
-5. Google Search Console · 네이버 서치어드바이저 · Bing 에 `ordermate.io.kr` 등록 및 사이트맵 제출
+5. 검색 등록: Google Search Console(HTML 파일 소유확인) · Bing Webmaster(XML 인증) · 네이버 서치어드바이저
+   - 소유확인 파일: `google71d4176460fa91ba.html`, `BingSiteAuth.xml`

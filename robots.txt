@@ -1,6 +1,5 @@
 # ORDERMATE (오더메이트) — B2B 판로 개척 · 오더 성사 플랫폼
-# 현재: https://ecoceo32-coder.github.io/ordermate/
-# 도메인 전환(ordermate.io.kr) 후 아래 Sitemap URL 을 일괄 교체합니다.
+# 사이트: https://ordermate.io.kr/
 
 User-agent: *
 Allow: /
@@ -34,4 +33,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://ecoceo32-coder.github.io/ordermate/sitemap.xml
+Sitemap: https://ordermate.io.kr/sitemap.xml

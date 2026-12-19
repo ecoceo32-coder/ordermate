@@ -341,7 +341,7 @@ body.nav-open .nav-toggle span:nth-child(3) {
   /* Layer 2: subtle top/bottom vignette so the eyebrow and note stay crisp */
   /* Layer 3: the night runway photograph (cover) */
   background-image:
-    linear-gradient(90deg, rgba(11, 23, 42, 0.92) 0%, rgba(11, 23, 42, 0.88) 28%, rgba(11, 23, 42, 0.76) 44%, rgba(11, 23, 42, 0.60) 56%, rgba(11, 23, 42, 0.44) 66%, rgba(11, 23, 42, 0.28) 78%, rgba(11, 23, 42, 0.14) 92%, rgba(11, 23, 42, 0.10) 100%),
+    linear-gradient(90deg, rgba(11, 23, 42, 0.92) 0%, rgba(11, 23, 42, 0.89) 28%, rgba(11, 23, 42, 0.80) 44%, rgba(11, 23, 42, 0.66) 54%, rgba(11, 23, 42, 0.50) 63%, rgba(11, 23, 42, 0.32) 74%, rgba(11, 23, 42, 0.18) 86%, rgba(11, 23, 42, 0.10) 100%),
     linear-gradient(180deg, rgba(11, 23, 42, 0.40) 0%, rgba(11, 23, 42, 0) 20%, rgba(11, 23, 42, 0) 74%, rgba(11, 23, 42, 0.34) 100%),
     url("../img/hero-jumbo-night.jpg");
   background-repeat: no-repeat;
@@ -1618,6 +1618,18 @@ body.nav-open .nav-toggle span:nth-child(3) {
 }
 
 /* ---------- responsive ---------- */
+/* 961–1180px: the copy spans most of the viewport, so the directional scrim no longer covers it.
+   Use the same balanced vertical veil as mobile/tablet instead. */
+@media (max-width: 1180px) {
+  .hero {
+    background-image:
+      linear-gradient(180deg, rgba(11, 23, 42, 0.76) 0%, rgba(11, 23, 42, 0.72) 20%, rgba(11, 23, 42, 0.68) 40%, rgba(11, 23, 42, 0.66) 58%, rgba(11, 23, 42, 0.66) 78%, rgba(11, 23, 42, 0.78) 100%),
+      url("../img/hero-jumbo-night.jpg");
+    background-size: 100% 100%, cover;
+    background-position: 0 0, 50% 50%;
+  }
+}
+
 @media (max-width: 1024px) {
   .nav {
     gap: 22px;

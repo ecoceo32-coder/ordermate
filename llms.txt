@@ -86,8 +86,19 @@
    - URL: https://ordermate.io.kr/blog/export-order-direct-deal-checklist/
    - 요약: 오더메이트 4대 선발 기준(단가·마진, 차별점, 인증·납기, 전담 대응 의지)에 계약·결제·리드 보호를 더한 5가지 기준. KOTRA 인코텀즈(FOB/CIF/EXW) 비교표, 결제 방식별 회수 위험(T/T·L/C·D/P·D/A), 샘플 오더→본오더 전환 체크리스트, 독점 리드 등록(12~24개월)과 직거래 방지.
 
+## K-Beauty B2B 도매 마켓플레이스 (https://ordermate.io.kr/kbeauty/)
+- 해외 소매숍·틱톡샵/아마존 셀러·로컬 총판과 한국의 실력파 중소 K-뷰티 브랜드·제조사를 무재고·선금(T/T·L/C) 구조로 직결하는 B2B 도매 마켓플레이스입니다. KO/EN 언어 전환을 지원합니다.
+- 투 트랙 소싱: Track 1 검증된 국내 인기 중소·인디 브랜드(해외 전용·세컨드 브랜드·PB 협의) / Track 2 실력파 미입점 인디 브랜드·CGMP·ISO22716 제조사(OEM/ODM, EU CPNP·US MoCRA·Halal)
+- 6대 카테고리 쇼룸: 스킨케어 · 마스크·토너패드 · 선케어 · 메이크업·색조 · 더마·바디 · 웰니스 (MOQ·리드타임·인증 배지, 샘플 문의)
+- 5단계 안전 거래: 수요 접수 → 브랜드·제조사 매칭 & 견적 → 샘플·인증 검증(CPNP/MoCRA) → 결제 확인 후 출고 → 재주문·현지 지원(글로벌번역 5,000명 네트워크)
+- 결제 이원화: 샘플·소액 테스트 오더($100~$3,000)는 해외 신용카드/PayPal, 본 도매 오더($3,000 이상)는 T/T 선금(또는 L/C)
+- 샘플 정책: 유료 샘플(국제 특송비 선결제). 첫 본 오더($3,000 이상) 진행 시 샘플 비용 100% 차감(Credit-Back). 무료 샘플은 제공하지 않습니다.
+- 시장 데이터: 2025년 K-뷰티 수출 $114.3억(+12.3%, 식약처), 2026년 상반기 $70.0억(+27.3%), 미국 1위 $14.5억(+41.5%); 고성장 시장 폴란드 +111.7%·프랑스 +73.6%·UAE +69.7%·영국 +54.7%·네덜란드 +42.8%
+- 신청: 해외 바이어 도매 문의 폼(#buyer-form) · 국내 브랜드·제조사 입점 신청 폼(#brand-form)
+
 ## 주요 페이지
 - 홈: https://ordermate.io.kr/
+- K-Beauty B2B 도매 마켓플레이스: https://ordermate.io.kr/kbeauty/ (English: https://ordermate.io.kr/kbeauty/?lang=en)
 - 수출 인사이트(블로그): https://ordermate.io.kr/blog/
 - 지원 대상: https://ordermate.io.kr/#targets
 - 이달의 오더 현황판: https://ordermate.io.kr/#board

@@ -3003,3 +3003,219 @@ body.nav-open .nav-toggle span:nth-child(3) {
     padding-left: 18px;
   }
 }
+
+/* ---------- why flowchart (diagram embed) ---------- */
+.why-diagram {
+  margin-top: 18px;
+  padding: 18px 18px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.why-diagram__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 2px 2px 14px;
+}
+.why-diagram__heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-width: 0;
+}
+.why-diagram__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--orange-soft);
+  color: var(--orange-text);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.why-diagram__title {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+.why-diagram__expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+.why-diagram__expand svg {
+  width: 14px;
+  height: 14px;
+}
+.why-diagram__expand:hover,
+.why-diagram__expand:focus-visible {
+  border-color: var(--orange);
+  color: var(--orange-text);
+  background: var(--orange-soft);
+}
+.why-diagram__zoom {
+  position: relative;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  cursor: zoom-in;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.why-diagram__zoom:hover,
+.why-diagram__zoom:focus-visible {
+  border-color: #C3CDDA;
+  box-shadow: 0 6px 20px rgba(16, 30, 57, 0.07);
+}
+.why-diagram__zoom picture {
+  display: block;
+}
+.why-diagram__zoom img {
+  width: 100%;
+  height: auto;
+}
+.why-diagram__hint {
+  margin-top: 10px;
+  padding: 0 2px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ---------- flowchart zoom dialog ---------- */
+.flowchart-modal {
+  border: 0;
+  border-radius: 14px;
+  padding: 0;
+  width: min(96vw, 1480px);
+  max-width: none;
+  max-height: 92vh;
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 18px 60px rgba(16, 30, 57, 0.32);
+  overflow: hidden;
+}
+.flowchart-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+.flowchart-modal::backdrop {
+  background: rgba(16, 30, 57, 0.72);
+}
+.flowchart-modal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 0 0 auto;
+  padding: 12px 14px 12px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.flowchart-modal__title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+.flowchart-modal__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.flowchart-modal__link {
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-2);
+  line-height: 1;
+  white-space: nowrap;
+}
+.flowchart-modal__link:hover,
+.flowchart-modal__link:focus-visible {
+  border-color: var(--orange);
+  color: var(--orange-text);
+}
+.flowchart-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+.flowchart-modal__close:hover,
+.flowchart-modal__close:focus-visible {
+  border-color: var(--ink);
+}
+.flowchart-modal__scroll {
+  flex: 1 1 auto;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  background: #fff;
+}
+.flowchart-modal__scroll img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .why-diagram {
+    margin-top: 16px;
+    padding: 12px 12px 10px;
+    border-radius: 14px;
+  }
+  .why-diagram__head {
+    padding-bottom: 10px;
+  }
+  .why-diagram__title {
+    font-size: 14.5px;
+  }
+  .flowchart-modal {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .flowchart-modal__bar {
+    padding: 10px 10px 10px 14px;
+  }
+  .flowchart-modal__title {
+    font-size: 13.5px;
+  }
+  .flowchart-modal__scroll img {
+    width: 1320px;
+  }
+}

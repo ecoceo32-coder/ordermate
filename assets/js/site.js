@@ -103,6 +103,38 @@
     if (contact && e.target === contact) closeContact();
   });
 
+  /* ---------- flowchart zoom dialog ---------- */
+  var flowDialog = document.getElementById("flowchartDialog");
+  function openFlow() {
+    if (!flowDialog) return;
+    if (typeof flowDialog.showModal === "function") {
+      if (!flowDialog.open) flowDialog.showModal();
+    } else {
+      flowDialog.setAttribute("open", "");
+    }
+  }
+  function closeFlow() {
+    if (!flowDialog) return;
+    if (typeof flowDialog.close === "function") {
+      if (flowDialog.open) flowDialog.close();
+    } else {
+      flowDialog.removeAttribute("open");
+    }
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-flowchart-zoom]")) {
+      if (!flowDialog) return;
+      e.preventDefault();
+      openFlow();
+      return;
+    }
+    if (e.target.closest("[data-close-flowchart]")) {
+      closeFlow();
+      return;
+    }
+    if (flowDialog && e.target === flowDialog) closeFlow();
+  });
+
   /* ---------- FAQ: open one at a time ---------- */
   var faqItems = Array.prototype.slice.call(document.querySelectorAll(".faq-item"));
   faqItems.forEach(function (item) {

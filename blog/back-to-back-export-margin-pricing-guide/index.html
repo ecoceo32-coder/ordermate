@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>재고 없는 직수출(백투백) 마진·환율·견적 단가 설계 가이드 | 오더메이트 수출 인사이트</title>
+<meta name="description" content="재고 없이 해외 오더를 받아 국내 공급사에 바로 발주하는 백투백 수출은 환율·기간·비용 리스크가 그대로 남습니다. 2026년 환율 변동 사례와 원가 여섯 칸, 손익분기 환율·환율 버퍼 계산, 환변동보험, 영세율·관세환급을 숫자로 정리했습니다.">
+<meta name="keywords" content="백투백 수출, 직수출, 수출 마진 계산, 수출 견적 단가, 환율 버퍼, 환변동보험, 선물환, 수출 채산성, 손익분기 환율, 부가가치세 영세율, 관세환급, 오더메이트">
+<meta name="author" content="오더메이트">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://ordermate.io.kr/blog/back-to-back-export-margin-pricing-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="오더메이트 ORDERMATE">
+<meta property="og:title" content="재고 없는 직수출(백투백) 마진·환율·견적 단가 설계 가이드">
+<meta property="og:description" content="재고 없이 해외 오더를 받아 국내 공급사에 바로 발주하는 백투백 수출은 환율·기간·비용 리스크가 그대로 남습니다. 2026년 환율 변동 사례와 원가 여섯 칸, 손익분기 환율·환율 버퍼 계산, 환변동보험, 영세율·관세환급을 숫자로 정리했습니다.">
+<meta property="og:url" content="https://ordermate.io.kr/blog/back-to-back-export-margin-pricing-guide/">
+<meta property="og:image" content="https://ordermate.io.kr/assets/img/og-ordermate.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="오더메이트 ORDERMATE — B2B 판로 개척 · 오더 성사 플랫폼">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-20T10:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-20T10:00:00+09:00">
+<meta property="article:section" content="수출 실무">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="재고 없는 직수출(백투백) 마진·환율·견적 단가 설계 가이드">
+<meta name="twitter:description" content="재고 없이 해외 오더를 받아 국내 공급사에 바로 발주하는 백투백 수출은 환율·기간·비용 리스크가 그대로 남습니다. 2026년 환율 변동 사례와 원가 여섯 칸, 손익분기 환율·환율 버퍼 계산, 환변동보험, 영세율·관세환급을 숫자로 정리했습니다.">
+<meta name="twitter:image" content="https://ordermate.io.kr/assets/img/og-ordermate.png">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ordermate.io.kr/blog/back-to-back-export-margin-pricing-guide/#article",
+      "headline": "재고 없는 직수출(백투백) 마진·환율·견적 단가 설계 가이드",
+      "description": "재고 없는 백투백(직수출) 거래의 원가 구성과 손익분기 환율·환율 버퍼 계산법, 2026년 원·달러 환율 변동이 마진에 미치는 영향, 한국무역보험공사 환변동보험 활용법, 부가가치세 영세율·관세환급, 견적서 환율 조정 문구를 정리한 수출 실무 가이드입니다.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://ordermate.io.kr/assets/img/og-ordermate.png",
+        "width": 1200,
+        "height": 630
+      },
+      "datePublished": "2026-12-20T10:00:00+09:00",
+      "dateModified": "2026-12-20T10:00:00+09:00",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "articleSection": "수출 실무",
+      "keywords": "백투백 수출, 직수출, 수출 마진 계산, 수출 견적 단가, 환율 버퍼, 환변동보험, 선물환, 수출 채산성, 손익분기 환율, 부가가치세 영세율, 관세환급, 오더메이트",
+      "author": {
+        "@type": "Organization",
+        "name": "오더메이트",
+        "alternateName": "ORDERMATE",
+        "url": "https://ordermate.io.kr/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "오더메이트",
+        "alternateName": "ORDERMATE",
+        "url": "https://ordermate.io.kr/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://ordermate.io.kr/assets/img/favicon.svg"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ordermate.io.kr/blog/back-to-back-export-margin-pricing-guide/"
+      },
+      "isPartOf": {
+        "@id": "https://ordermate.io.kr/blog/#blog"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "백투백 수출(직수출)"
+        },
+        {
+          "@type": "Thing",
+          "name": "수출 마진·환율"
+        },
+        {
+          "@type": "Thing",
+          "name": "환변동보험"
+        },
+        {
+          "@type": "Thing",
+          "name": "수출 영세율·관세환급"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ordermate.io.kr/blog/back-to-back-export-margin-pricing-guide/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "재고 없는 백투백(직수출)도 부가가치세 영세율이 적용되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "부가가치세법 제21조는 재화의 공급이 수출에 해당하면 영세율을 적용하고, 중계무역 방식의 거래 등 국내 사업장에서 계약과 대가 수령 등 거래가 이루어지는 것도 수출 범위에 넣습니다. 직수출의 공급시기는 선적일 기준입니다(국세청 상담사례). 다만 백투백·중계무역 거래의 세부 적용은 계약 구조와 대금 수령 방식에 따라 달라질 수 있으므로 세무대리인과 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "마진이 15%면 환율이 조금만 내려도 정말 큰가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "예시 견적(USD 55,000, 원가 6,535만 원)은 환율 1,400원에서 마진 15.1%입니다. 환율이 1,260원으로 10% 내리면 이익은 395만 원으로 줄어 66% 감소합니다. 손익분기 환율은 1,188원입니다. 이익 감소율은 대략 환율 하락률 ÷ 마진율이므로 마진이 얇을수록 같은 환율 변동에 이익이 더 크게 흔들립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "환율 버퍼는 몇 퍼센트 넣나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "노출 기간과 최근 환율 변동성에 따라 다릅니다. 예시는 2%로 계산해 견적 환율을 1,400원 × (1 − 0.02) = 1,372원으로 잡고 단가를 USD 11.23으로 올렸습니다. 가격 경쟁이 심한 품목에서는 버퍼를 키우기 어려우므로, 대신 견적 유효기간을 14일로 줄이거나 환변동보험을 함께 검토합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "선물환과 환변동보험의 차이는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "선물환은 은행과 약정해 미래 환율을 미리 고정하는 방식이고, 환변동보험은 한국무역보험공사의 중소·중견기업 전용 환헤지 상품입니다. 일반형은 환율이 하락하면 보험금을 지급하고 상승하면 이익금을 납부하는 선물환 방식이며, 옵션형은 이익금 납부 의무 없이 하락분을 보상하지만 보험료가 더 높습니다. 환변동보험은 실제 외화 인도 없이 차액만 정산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "성공보수는 마진에서 어떻게 처리하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "오더메이트는 접수·심사가 무료이고 오더 성사 시 약정한 성공보수로 정산합니다. 신청서에 지급 가능 범위(5~8% / 8~12% / 12~15% / 협의)를 적고, 견적 단가를 낼 때 성공보수를 원가에 넣어야 합니다. 같은 예시에서 성공보수를 5%에서 12%로 올리면 원가는 7,074만 원, 손익분기 환율은 1,286원으로 올라갑니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ordermate.io.kr/blog/back-to-back-export-margin-pricing-guide/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ordermate.io.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "수출 인사이트",
+          "item": "https://ordermate.io.kr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "재고 없는 직수출(백투백) 마진·환율·견적 단가 설계 가이드"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="siteHeader">
+  <div class="utility">
+    <div class="wrap utility__inner">
+      <p class="utility__tag">B2B 판로 개척 · 오더 성사 플랫폼</p>
+      <p class="utility__family">패밀리 브랜드 <a href="https://expomate.co.kr/" target="_blank" rel="noopener">엑스포메이트</a> <span aria-hidden="true">·</span> 글로벌번역</p>
+    </div>
+  </div>
+  <div class="wrap header__inner">
+    <a class="brand" href="../../" aria-label="오더메이트 ORDERMATE 처음으로">
+      <img class="brand__logo" src="../../assets/img/ordermate-logo-light.png" alt="오더메이트 ORDERMATE 중소기업 수출 오더 플랫폼" width="1052" height="391">
+    </a>
+    <nav class="nav" id="primaryNav" aria-label="주요 메뉴">
+      <a href="../../#targets">지원 대상</a>
+      <a href="../../#process">운영 프로세스</a>
+      <a href="../../#board">오더 현황판</a>
+      <a href="../../#faq">FAQ</a>
+      <a href="../" aria-current="page">수출 인사이트</a>
+    </nav>
+    <div class="header__actions">
+      <a class="header-cta" href="https://ordermate.io.kr/#apply">무료 심사 신청</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<article class="article-wrap">
+
+  <header class="article-hero">
+    <div class="wrap">
+      <div class="article-hero__inner">
+        <nav class="breadcrumb" aria-label="현재 위치">
+          <a href="../../">홈</a>
+          <span aria-hidden="true">/</span>
+          <a href="../">수출 인사이트</a>
+          <span aria-hidden="true">/</span>
+          <span>수출 실무</span>
+        </nav>
+        <span class="blog-card__cat blog-card__cat--practice">수출 실무</span>
+        <h1>재고 없는 직수출(백투백) 마진·환율·견적 단가 설계 가이드</h1>
+        <p class="article-sub">재고 없는 직수출은 재고 리스크를 없애 주지만 환율·기간·비용 리스크는 그대로 남습니다. 손익분기 환율부터 먼저 계산하세요.</p>
+        <div class="article-meta">
+          <span><time datetime="2026-12-20">2026년 12월 20일</time></span>
+          <span>읽는 시간 약 12분</span>
+          <span>오더메이트 수출 인사이트 편집팀</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="article-body">
+
+      <div class="summary-box">
+        <p class="summary-box__t">핵심 요약</p>
+        <p class="summary-box__ans">재고 없는 백투백 수출의 마진은 "단가를 얼마나 올리나"가 아니라, <strong>환율·기간·비용을 견적에 미리 넣었는지</strong>에서 갈립니다.</p>
+        <ul>
+          <li>2026년 원·달러 환율은 6월 말 <strong>1,549.4원</strong>에서 9월 15일 <strong>1,359.4원</strong>으로 석 달이 채 안 돼 190원(12.3%) 내렸고, 12월에는 1,310원대까지 내려왔습니다. (한국경제 2026.09.15, 파이낸셜뉴스 2026.12.09)</li>
+          <li>중소기업의 <strong>87.9%</strong>는 환리스크 관리 수단을 쓰지 않고, 목표 영업이익을 위한 적정 환율은 평균 <strong>1,362.6원</strong>으로 조사됐습니다. (중소기업중앙회, 2025.12.22)</li>
+          <li>마진율 20% 거래에서 환율이 10% 내리면 이익은 <strong>절반</strong>이 됩니다. 이익 감소율은 대략 환율 하락률 ÷ 마진율입니다.</li>
+          <li>수출은 부가가치세 <strong>영세율</strong>·조기환급, 수입 원재료는 <strong>관세환급</strong> 대상이 될 수 있고, <strong>환변동보험</strong>은 중소·중견기업 전용 환헤지 상품입니다. (부가가치세법 제21조, 관세청, 한국무역보험공사)</li>
+        </ul>
+      </div>
+
+      <nav class="article-toc" aria-label="목차">
+        <p class="article-toc__t">이 글에서 다루는 내용</p>
+        <ol>
+          <li><a href="#why">1. 오더는 났는데 남는 게 없는 백투백 수출</a></li>
+          <li><a href="#myth">2. "재고 없으니 리스크도 없다"는 착각 세 가지</a></li>
+          <li><a href="#cost">3. 백투백 마진, 여섯 칸에서 결정된다</a></li>
+          <li><a href="#fx">4. 환율이 마진을 지우는 속도 — 숫자로 계산</a></li>
+          <li><a href="#hedge">5. 환율 버퍼와 헤지 수단 고르기</a></li>
+          <li><a href="#checklist">6. 백투백 견적 전 점검 체크리스트</a></li>
+          <li><a href="#faq">7. 자주 묻는 질문</a></li>
+          <li><a href="#sources">8. 참고 출처</a></li>
+        </ol>
+      </nav>
+
+
+      <h2 id="why">오더는 났는데 남는 게 없는 백투백 수출</h2>
+      <p>재고 없이 해외 오더를 받아 국내 공급사에 바로 발주하는 방식을 백투백(직수출)이라 합니다. 창고를 안 써도 되고, 바이어가 선금을 보내면 그 돈으로 공급사에 결제할 수 있어 자금 부담도 적어 보입니다. 그런데 반년 뒤 정산을 해 보니 남는 게 없습니다.</p>
+      <p>처음 견적을 낼 때는 원·달러 환율이 1,400원대였습니다. "공급가의 두 배로 달러 단가를 정했으니 마진이 충분하다"고 생각했습니다. 그런데 견적일부터 잔금 입금일까지 다섯 달이 걸렸고, 그사이 환율은 1,310원대까지 내려왔습니다. 여기에 국제운송비, 환전 수수료, 성공보수, 샘플 비용을 빼고 나니 이익이 거의 사라졌습니다. 백투백 수출은 재고 리스크는 없앨 수 있지만, <strong>가격·환율·기간 리스크</strong>는 그대로 남습니다. 오히려 재고가 없어 마진을 만들어 둘 완충 장치가 없다는 점이 위험합니다.</p>
+
+      <h2 id="myth">"재고 없으니 리스크도 없다"는 착각 세 가지</h2>
+
+      <h3>착각 1. "재고를 안 쌓으니 환율 리스크도 없다"</h3>
+      <p>재고가 없어도 외화 매출채권은 생깁니다. 견적을 낸 날부터 대금을 원화로 바꾸는 날까지, 받을 달러의 원화 가치는 환율에 따라 계속 움직입니다. 2026년에는 6월 말 1,549.4원에서 9월 15일 1,359.4원으로 석 달이 채 안 돼 <strong>190원(12.3%)</strong>이 내렸습니다(한국경제, 2026.09.15). 100만 달러를 받을 예정이라면 원화 환산액이 약 1억 9,000만 원 줄어드는 폭입니다. 그런데 중소기업중앙회 조사에서 수출입 중소기업 635개사 가운데 <strong>87.9%</strong>가 환리스크 관리 수단을 쓰지 않는다고 답했습니다(2025.12.22).</p>
+
+      <h3>착각 2. "환율이 오르면 수출 기업에 이득"</h3>
+      <p>환율 상승이 항상 이득은 아닙니다. 수출입을 병행하는 중소기업은 환율 상승기<strong> 피해</strong> 응답이 40.7%로 이익 응답(13.9%)보다 컸습니다. 수입 원부자재 가격 상승(81.6%, 복수응답)이 가장 큰 이유였고, 원가 상승분을 판매가격에 전혀 반영하지 못했다는 기업도 55.0%였습니다(중소기업중앙회, 2025.12.22). 한국무역협회 국제무역통상연구원의 분석도 같습니다. 환율 상승 시 단기적으로 영업이익률이 오른 수출기업 비중은 61.8%이지만, 장기적으로 국내 물가 상승이 반영되면 19.9%로 줄어든다는 것입니다(트레이드 포커스, 2026.03.16).</p>
+
+      <h3>착각 3. "마진은 단가에서 정해진다"</h3>
+      <p>백투백 거래의 마진을 정하는 것은 단가가 아니라 <strong>원가 항목과 노출 기간</strong>입니다. 특히 성공보수를 원가에 넣지 않고 견적을 내는 실수가 잦습니다. 예시 견적에서 성공보수가 5%일 때 손익분기 환율은 1,188원이지만, 12%가 되면 1,286원으로 올라갑니다. 2026년 12월 9일 환율 1,310원대 기준으로 여유가 24원(약 1.8%)밖에 남지 않습니다. 성공보수 7%를 빼먹고 견적을 냈다면, 오더가 성사된 순간 적자로 뒤집힙니다.</p>
+
+      <h2 id="cost">백투백 마진, 여섯 칸에서 결정된다</h2>
+      <p>견적 단가를 내기 전에 국내 공급사 매입가부터 성공보수까지, 원화 기준으로 원가를 여섯 칸으로 나눠 적습니다. 아래는 가상의 품목(생활용품 5,000개, USD 11.00, 결제 환율 1,400원)으로 만든 예시입니다.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>표 1. 백투백 수출의 원화 원가 구성 (예시: USD 55,000)</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">예시 금액</th>
+              <th scope="col">확인할 것</th>
+              <th scope="col">빠뜨리면 생기는 일</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">① 국내 공급사 매입 원가</th>
+              <td>5,500만 원 (11,000원 × 5,000개, 부가세 별도)</td>
+              <td>견적 유효기간, 부가세·영세율 처리, 최소 발주량</td>
+              <td>공급가 인상분이 그대로 마진 잠식</td>
+            </tr>
+            <tr>
+              <th scope="row">② 포장·국내운송·검품</th>
+              <td>200만 원</td>
+              <td>포장비·화인·검사 기준</td>
+              <td>파손·포장 클레임, 운임 추정 오류</td>
+            </tr>
+            <tr>
+              <th scope="row">③ 수출통관·국제운송·보험</th>
+              <td>250만 원 (FOB 부산 기준 수출자 부담분)</td>
+              <td>인코텀즈와 지정장소, 운임 견적 유효기간</td>
+              <td>조건에 따라 수출자 부담이 늘어남</td>
+            </tr>
+            <tr>
+              <th scope="row">④ 결제·환전·송금 수수료</th>
+              <td>100만 원</td>
+              <td>전신환 매입률, 송금 수수료, L/C 수수료</td>
+              <td>은행 스프레드 누락</td>
+            </tr>
+            <tr>
+              <th scope="row">⑤ 성공보수 (약정 5%)</th>
+              <td>385만 원 (달러 매출의 5%)</td>
+              <td>오더메이트 신청서의 지급 가능 성공보수 범위(5~8% / 8~12% / 12~15% / 협의)</td>
+              <td>오더 성사 후 정산 시점에 마진 급감</td>
+            </tr>
+            <tr>
+              <th scope="row">⑥ 마케팅·샘플·클레임 충당</th>
+              <td>100만 원</td>
+              <td>샘플·인증비, 반품·클레임 가능성</td>
+              <td>분쟁 한 건에 이익 소멸</td>
+            </tr>
+            <tr>
+              <th scope="row">합계</th>
+              <td>6,535만 원</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">가상의 수치로 만든 예시입니다. 실제 거래에서는 공급사 계약 조건, 운임, 결제 조건, 약정 성공보수에 따라 달라집니다. 오더메이트 신청서의 지급 가능 성공보수 범위는 5~8% / 8~12% / 12~15% / 협의이며, 접수·심사는 무료이고 오더 성사 시 약정한 성공보수로 정산합니다.</p>
+
+      <div class="note-box">
+        <strong>견적 단가·손익분기 환율 공식 네 줄:</strong> ① 견적 단가 = 원화 총비용 ÷ (1 − 목표 마진율) ÷ (기준 환율 × (1 − 버퍼)) ÷ 수량 ② 손익분기 환율 = 원화 총비용 ÷ 외화 매출 ③ 이익 감소율 ≈ 환율 하락률 ÷ 마진율 ④ 기준 환율은 매매기준율이 아니라 은행이 실제로 쳐 주는 <strong>전신환 매입률</strong>로 잡습니다.
+      </div>
+
+      <h3>예시 견적을 숫자로 풀면</h3>
+      <p>USD 11.00 × 5,000개 = <strong>USD 55,000</strong>, 원가 6,535만 원입니다. 환율 1,400원에서 원화 매출은 7,700만 원, 이익은 1,165만 원, 마진율은 <strong>15.1%</strong>입니다. 손익분기 환율은 6,535만 ÷ 55,000 = <strong>1,188.2원</strong>입니다.</p>
+
+      <h2 id="fx">환율이 마진을 지우는 속도 — 숫자로 계산</h2>
+      <p>같은 견적(USD 55,000, 원가 6,535만 원)에 환율만 바꿔 넣었습니다. 2026년에 실제로 나타난 변동 폭이 마진에 어떤 영향인지 보시기 바랍니다.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>표 2. 결제 환율 시나리오별 이익 (USD 55,000, 원가 6,535만 원)</caption>
+          <thead>
+            <tr>
+              <th scope="col">결제 환율</th>
+              <th scope="col">원화 매출</th>
+              <th scope="col">이익</th>
+              <th scope="col">마진율</th>
+              <th scope="col">기준(1,400원) 대비 이익 변화</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1,450원</th>
+              <td>7,975만 원</td>
+              <td>1,440만 원</td>
+              <td>18.1%</td>
+              <td>+24%</td>
+            </tr>
+            <tr>
+              <th scope="row">1,400원 (기준)</th>
+              <td>7,700만 원</td>
+              <td>1,165만 원</td>
+              <td>15.1%</td>
+              <td>기준</td>
+            </tr>
+            <tr>
+              <th scope="row">1,372원 (2% 버퍼 적용 시)</th>
+              <td>7,546만 원</td>
+              <td>1,011만 원</td>
+              <td>13.4%</td>
+              <td>-13%</td>
+            </tr>
+            <tr>
+              <th scope="row">1,310원</th>
+              <td>7,205만 원</td>
+              <td>670만 원</td>
+              <td>9.3%</td>
+              <td>-42%</td>
+            </tr>
+            <tr>
+              <th scope="row">1,260원</th>
+              <td>6,930만 원</td>
+              <td>395만 원</td>
+              <td>5.7%</td>
+              <td>-66%</td>
+            </tr>
+            <tr>
+              <th scope="row">1,188원</th>
+              <td>6,534만 원</td>
+              <td>약 0원</td>
+              <td>0%</td>
+              <td>-100% (손익분기)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">가상 예시. 기준 견적은 USD 11.00 × 5,000개 = USD 55,000, 원가 6,535만 원(성공보수 5% 포함)입니다. 환율이 1,400원에서 1,260원(-10%)으로 내리면 이익은 1,165만 원에서 395만 원으로 줄어 66% 감소합니다(하락률 10% ÷ 마진율 15.1% ≈ 66%).</p>
+
+      <p>2026년의 실제 흐름을 겹쳐 보면 더 분명합니다. 6월 말 1,549.4원, 7월 초 장중 1,559.2원까지 올랐던 환율이 9월 15일 1,359.4원, 10월에는 1,320~1,330원대, 12월 9일에는 1,310원대로 내려왔습니다(한국경제 2026.09.15, 이투데이 2026.09.07, 뉴스토마토 2026.10.29, 파이낸셜뉴스 2026.12.09). 6월에 1,500원대 기준으로 견적을 낸 백투백 거래가 12월에 잔금을 받았다면, 같은 달러 금액이 원화로는 13% 이상 줄어든 셈입니다.</p>
+
+      <div class="note-box">
+        <strong>성공보수가 12%면 손익분기 환율은 1,286원:</strong> 같은 견적에서 성공보수를 5%(385만 원)에서 12%(924만 원)로 올리면 원가는 7,074만 원, 이익은 626만 원(마진 8.1%), 손익분기 환율은 7,074만 ÷ 55,000 = 1,286.2원이 됩니다. 2026년 12월 9일 환율 1,310원대에서는 여유가 24원(약 1.8%)뿐입니다. 성공보수는 오더가 성사된 뒤 정산되지만, 견적 단가를 낼 때 이미 원가에 들어가 있어야 합니다.
+      </div>
+
+      <h2 id="hedge">환율 버퍼와 헤지 수단 고르기</h2>
+      <p>환율이 마진을 지우는 것을 막는 방법은 세 겹입니다. 견적에 버퍼를 넣고, 노출 기간을 줄이고, 확정된 채권은 헤지합니다. 헤지하기 전에 수출 대금으로 수입 원자재 대금을 먼저 결제해 환전 횟수를 줄이는 <strong>자연 헤지</strong>를 먼저 봅니다.</p>
+
+      <h3>환율 버퍼 2%를 넣으면</h3>
+      <p>목표 원화 매출 7,700만 원 ÷ 5,000개 = 개당 15,400원입니다. 견적 환율을 1,400원 × (1 − 0.02) = <strong>1,372원</strong>으로 낮춰 잡으면, 달러 단가는 15,400 ÷ 1,372 = 11.224… → <strong>USD 11.23</strong>(올림)이 됩니다. 총액은 USD 56,150. 이 단가로 1,400원에 결제되면 이익은 1,326만 원(마진 16.9%)이고, 1,372원까지 내려가도 계획했던 7,700만 원을 지킵니다. 버퍼는 단가를 약 2.1% 올리는 일이라 가격 경쟁이 심한 품목에서는 크게 잡기 어렵습니다. 그럴 때는 버퍼 대신 <strong>유효기간을 14일로 줄이거나</strong> 환변동보험을 함께 검토합니다.</p>
+
+      <h3>노출 기간을 줄이는 결제 조건</h3>
+      <p>견적일부터 환전일까지의 기간이 길수록 위험이 커집니다. 예를 들어 T/T 30% 선금·선적 전 70% 잔금이면 선금 30%는 입금 즉시 원화로 바꿔 확정되고, 잔금 70%만 노출됩니다. B/L 사본 후 70% 잔금(수입자 부담을 낮춰 협상에 유리)은 잔금 노출 기간이 더 길어지므로, 잔금 비중이 클수록 유효기간·버퍼·환변동보험을 함께 봐야 합니다. L/C 일람불은 서류 제시와 지급이 가까워 노출 기간이 짧습니다.</p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>표 3. 환헤지 수단 비교 (수출 거래 기준)</caption>
+          <thead>
+            <tr>
+              <th scope="col">수단</th>
+              <th scope="col">구조</th>
+              <th scope="col">기간·조건</th>
+              <th scope="col">비용</th>
+              <th scope="col">유의점</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">자연 헤지·통화 매칭</th>
+              <td>수출 대금으로 수입 원자재·외화 비용을 먼저 결제해 환전 횟수를 줄임</td>
+              <td>상시</td>
+              <td>없음</td>
+              <td>순노출, 즉 외화 수취와 지급의 차액만 헤지 대상</td>
+            </tr>
+            <tr>
+              <th scope="row">선물환</th>
+              <td>은행과 미래 시점의 환율을 미리 약정</td>
+              <td>은행 한도·증거금·만기 결제 의무 확인</td>
+              <td>은행 스프레드·수수료</td>
+              <td>확정된 채권 중심으로, 실물 거래보다 많이 헤지하지 않음</td>
+            </tr>
+            <tr>
+              <th scope="row">환변동보험 일반형 (선물환 방식)</th>
+              <td>보장환율을 고정. 환율 하락 시 차액을 보험금으로 지급, 상승 시 차액을 이익금으로 납부</td>
+              <td>일반수출 1년 6개월(중장기 수출계약은 3년 6개월), 최소 청약 금액 제한 없음, USD·JPY·EUR·CNY</td>
+              <td>저렴(증거금·담보 없음. 6개월 100만 달러 헤지 시 보험료 0.02~0.03%, 200~350달러 수준은 공사 예시)</td>
+              <td>환율 상승 시 이익금을 납부해야 하므로 실제 수취 금액·날짜 안에서 청약</td>
+            </tr>
+            <tr>
+              <th scope="row">부분보장 옵션형</th>
+              <td>이익금 납부 의무 면제. 환율 하락 시 하락분의 일정 수준(통화당 20~80원)까지 보상</td>
+              <td>최장 6개월, 결제일자별 최소 1만 달러·1만 유로·100만 엔, USD·JPY·EUR</td>
+              <td>옵션형 중 낮음</td>
+              <td>보장 구간에 한도가 있음</td>
+            </tr>
+            <tr>
+              <th scope="row">완전보장 옵션형</th>
+              <td>이익금 납부 의무 면제. 환율 하락분 전액 보상</td>
+              <td>최장 6개월, 결제일자별 최소 1만 달러·1만 유로·100만 엔. 월말 결제(조기결제형은 USD만)</td>
+              <td>옵션형 중 가장 높음(일반형보다 다소 비쌈)</td>
+              <td>보험료가 높으므로 노출 금액이 클 때 검토</td>
+            </tr>
+            <tr>
+              <th scope="row">가격 조정 조항</th>
+              <td>기준 환율에서 ±3% 이상 움직이면 재견적·재협의</td>
+              <td>견적·계약서에 명시</td>
+              <td>없음</td>
+              <td>장기 계약·단가 고정 요구에 대응</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">출처: 한국무역보험공사 환변동보험 제도안내·이용요건(2026.12.20 확인), 수출노트(2026.10.24). 보험료·한도·대상 통화·기간은 변경될 수 있고, 중소·중견기업 전용 상품이므로 가입 전에 공사 안내와 이용요건을 확인해야 합니다. 2026년에는 무역보험료 지원 한도가 한시적으로 1,000만 원에서 2,000만 원으로 확대되기도 했습니다.</p>
+
+      <div class="note-box">
+        <strong>영세율·환급도 마진의 일부입니다:</strong> 부가가치세법 제21조는 재화의 공급이 수출에 해당하면 영세율(0%)을 적용하며, 중계무역 방식의 거래 등 국내 사업장에서 계약과 대가 수령이 이루어지는 거래도 대상에 넣습니다. 직수출의 공급시기는 선적일입니다(국세청 상담사례). 매출세액이 0원이므로 국내에서 부담한 매입세액은 환급 대상이 되고, 수출 기업은 조기환급을 활용할 수 있습니다. 수입 원재료로 만든 제품을 수출하면 관세환급 대상이 되며, 중소기업은 요건을 갖추면 간이정액환급(연간 환급실적 8억 원 이하)을 쓸 수 있습니다(관세청, 2024.08.22 보도). 구체적인 적용은 거래 구조에 따라 달라지므로 세무대리인·관세사와 확인하세요.
+      </div>
+
+      <h2 id="checklist">백투백 견적 전 점검 체크리스트</h2>
+      <p>오더메이트가 심사에서 보는 단가·마진 기준과, 백투백 견적을 내기 전에 실제로 확인해야 할 항목을 10가지로 정리했습니다.</p>
+
+      <ul class="checklist">
+        <li><strong>1. 국내 공급사 견적 유효기간과 바이어 견적 유효기간을 맞췄는가.</strong> 공급가가 먼저 오르면 그 차이는 고스란히 손실입니다.</li>
+        <li><strong>2. 원가 여섯 칸(매입·물류·통관·금융·성공보수·충당)을 모두 원화로 적었는가.</strong> 부가세 별도 여부와 영세율·환급 흐름도 함께 적습니다.</li>
+        <li><strong>3. 원화 총비용 ÷ 외화 매출로 손익분기 환율을 계산했는가.</strong> 예시는 6,535만 원 ÷ USD 55,000 = 1,188.2원입니다.</li>
+        <li><strong>4. 견적 환율은 매매기준율이 아니라 전신환 매입률 기준으로 잡았는가.</strong> 은행 스프레드와 송금 수수료를 반영합니다.</li>
+        <li><strong>5. 견적일부터 환전일까지 노출 기간을 일 단위로 적었는가.</strong> 선금·잔금 비율과 결제 방식(T/T, L/C)에 따라 달라집니다.</li>
+        <li><strong>6. 환율 버퍼(예: 2%) 또는 유효기간(14~30일)·재견적 조항(±3%)을 견적서에 넣었는가.</strong> 가격 경쟁이 심하면 버퍼 대신 유효기간을 줄입니다.</li>
+        <li><strong>7. 목표 마진율과 허용 최저 마진율을 정했는가.</strong> 마진 15.1%에서 환율이 10% 내리면 이익이 66% 줄어든다는 것을 숫자로 확인합니다.</li>
+        <li><strong>8. 약정 성공보수(5~8% / 8~12% / 12~15% / 협의)를 단가에 반영했는가.</strong> 성공보수를 12%로 잡으면 손익분기 환율이 1,286원까지 올라갑니다.</li>
+        <li><strong>9. 확정 수취 예정액 범위 안에서 선물환·환변동보험(일반형·옵션형)을 검토했는가.</strong> 예상 거래까지 과도하게 헤지하지 않습니다.</li>
+        <li><strong>10. 수출 영세율·조기환급, 수입 원재료 관세환급 대상을 확인했는가.</strong> 직수출은 선적일 기준 신고, 관세환급은 수출 제공일부터 2년 이내 신청입니다.</li>
+      </ul>
+
+      <div class="note-box">
+        <strong>오더메이트와 백투백 수출:</strong> 오더메이트는 접수와 내부 심사가 무료이고, 단가·마진, 차별점, 인증·납기, 전담 대응 의지 4가지 기준으로 선발한 기업과 오더 성사 시 약정한 성공보수로 정산합니다. 신청서에 지급 가능 성공보수 범위(5~8% / 8~12% / 12~15% / 협의)를 적으면 견적 단가에 그 비용을 미리 반영할 수 있습니다. 오더메이트가 소개한 바이어는 12~24개월 독점 리드로 등록해 우회 계약과 직접 거래를 방지하고, 등록 바이어·미팅·견적 진행 상황을 정기적으로 공유합니다.
+      </div>
+
+
+      <div class="cta-banner">
+        <div class="cta-banner__copy">
+          <p class="cta-banner__eyebrow">FREE APPLICATION</p>
+          <p class="cta-banner__t">오더를 받기 전에 손익분기 환율부터 계산하세요.</p>
+          <p>오더메이트는 바이어를 소개하고 끝나지 않습니다. 제품과 기술을 먼저 심사해 선발된 기업과 함께 단가·마진 설계부터 미팅·견적, 실제 수출 오더가 떨어지는 순간까지 뜁니다.</p>
+          <p class="cta-banner__note">접수·심사 무료 · 접수 즉시 대기번호(OM-2026-XXXX) 발급 · 오더 성사 시 성공보수 정산</p>
+        </div>
+        <div class="cta-banner__actions">
+          <a class="btn btn--lg" href="https://ordermate.io.kr/#apply">무료 입점·판로 심사 신청하기</a>
+        </div>
+      </div>
+
+      <h2 id="faq">자주 묻는 질문</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-t">재고 없는 백투백(직수출)도 부가가치세 영세율이 적용되나요?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>부가가치세법 제21조는 재화의 공급이 수출에 해당하면 영세율을 적용하고, 중계무역 방식의 거래 등 국내 사업장에서 계약과 대가 수령 등 거래가 이루어지는 것도 수출 범위에 넣습니다. 직수출의 공급시기는 선적일 기준입니다(국세청 상담사례). 다만 백투백·중계무역 거래의 세부 적용은 계약 구조와 대금 수령 방식에 따라 달라질 수 있으므로 세무대리인과 확인하세요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-t">마진이 15%면 환율이 조금만 내려도 정말 큰가요?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>예시 견적(USD 55,000, 원가 6,535만 원)은 환율 1,400원에서 마진 15.1%입니다. 환율이 1,260원으로 10% 내리면 이익은 395만 원으로 줄어 66% 감소합니다. 손익분기 환율은 1,188원입니다. 이익 감소율은 대략 환율 하락률 ÷ 마진율이므로 마진이 얇을수록 같은 환율 변동에 이익이 더 크게 흔들립니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-t">환율 버퍼는 몇 퍼센트 넣나요?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>노출 기간과 최근 환율 변동성에 따라 다릅니다. 예시는 2%로 계산해 견적 환율을 1,400원 × (1 − 0.02) = 1,372원으로 잡고 단가를 USD 11.23으로 올렸습니다. 가격 경쟁이 심한 품목에서는 버퍼를 키우기 어려우므로, 대신 견적 유효기간을 14일로 줄이거나 환변동보험을 함께 검토합니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-t">선물환과 환변동보험의 차이는 무엇인가요?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>선물환은 은행과 약정해 미래 환율을 미리 고정하는 방식이고, 환변동보험은 한국무역보험공사의 중소·중견기업 전용 환헤지 상품입니다. 일반형은 환율이 하락하면 보험금을 지급하고 상승하면 이익금을 납부하는 선물환 방식이며, 옵션형은 이익금 납부 의무 없이 하락분을 보상하지만 보험료가 더 높습니다. 환변동보험은 실제 외화 인도 없이 차액만 정산합니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-t">성공보수는 마진에서 어떻게 처리하나요?</span><span class="faq-ic" aria-hidden="true"></span></summary>
+          <div class="faq-a"><p>오더메이트는 접수·심사가 무료이고 오더 성사 시 약정한 성공보수로 정산합니다. 신청서에 지급 가능 범위(5~8% / 8~12% / 12~15% / 협의)를 적고, 견적 단가를 낼 때 성공보수를 원가에 넣어야 합니다. 같은 예시에서 성공보수를 5%에서 12%로 올리면 원가는 7,074만 원, 손익분기 환율은 1,286원으로 올라갑니다.</p></div>
+        </details>
+      </div>
+
+      <section class="sources" id="sources" aria-labelledby="sourcesTitle">
+        <h2 class="sources__t" id="sourcesTitle" style="margin-top:0;">참고 출처</h2>
+        <ol>
+          <li>한국경제, "고환율 방패 사라진 수출中企…환율 10%만 하락해도 충격" (2026.09.15) — <a href="https://www.hankyung.com/article/2026091565721" target="_blank" rel="noopener">기사 보기</a></li>
+          <li>파이낸셜뉴스, "1559원→1310원대…'고환율 효과' 빠지는 수출, 내년에도 1조弗 넘을까" (2026.12.09) — <a href="https://www.fnnews.com/news/202612091601010260" target="_blank" rel="noopener">기사 보기</a></li>
+          <li>이투데이, "23개월 만 최저치 환율에…해외매출 70% '농슬라' 셈법 복잡" (2026.09.07) — <a href="https://www.etoday.co.kr/news/view/2622749" target="_blank" rel="noopener">기사 보기</a></li>
+          <li>뉴스토마토, "환율 급락에…수출 주력 산업계 '비상'" (2026.10.29) — <a href="https://www.newstomato.com/ReadNews.aspx?no=1318491" target="_blank" rel="noopener">기사 보기</a></li>
+          <li>헤럴드경제, "중소기업 '고환율, 기회보다 부담으로 작용'…'적정환율' 1362원" (2025.12.22, 중소기업중앙회 '환변동 관련 중소기업 실태조사' 인용) — <a href="https://biz.heraldcorp.com/article/10641381" target="_blank" rel="noopener">기사 보기</a></li>
+          <li>한국무역협회 국제무역통상연구원, "환율 변동이 수출기업 수익성에 미치는 영향" (트레이드 포커스, 2026.03.16) — <a href="https://www.kita.net/researchTrade/report/tradeFocus/tradeFocusDetail.do?no=2939" target="_blank" rel="noopener">KITA</a></li>
+          <li>한국무역보험공사, 환변동보험 제도개요·이용요건·옵션형 안내 — <a href="https://ksure.or.kr/rh-kr/cntnts/i-250/web.do" target="_blank" rel="noopener">제도개요</a>, <a href="https://www.ksure.or.kr/rh-kr/cntnts/i-252/web.do" target="_blank" rel="noopener">이용요건</a>, <a href="https://ksure.or.kr/rh-kr/cntnts/i-264/web.do" target="_blank" rel="noopener">옵션형</a></li>
+          <li>국가법령정보센터, 부가가치세법 제21조(재화의 수출) (시행 2026.01.02) — <a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032157265" target="_blank" rel="noopener">law.go.kr</a></li>
+          <li>국세청, 영세율 상담사례(직수출 재화의 공급시기 등) — <a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11946&amp;mi=1329" target="_blank" rel="noopener">국세청</a></li>
+          <li>시사경제신문, "전자상거래 수출기업, '수출실적 인정·부가세 영세율 적용' 간편해진다" (2024.08.22, 관세청 발표 인용) — <a href="https://www.taxtimes.co.kr/news/article.html?no=265996" target="_blank" rel="noopener">기사 보기</a></li>
+          <li>D&amp;B Inc., "수출하면 세금 돌려받는다 — 관세환급·부가세 영세율 완전정리" (2026.08.03) — <a href="https://www.dnbcorp.co.kr/ko/blog/export-tax-refund-guide" target="_blank" rel="noopener">자료 보기</a></li>
+          <li>수출노트, "수출 환율 변동 대비 · 환율 버퍼, 환변동보험, 결제 통화 고르는 법" (2026.10.24) — <a href="https://suchulnote.com/guide/fx-risk/" target="_blank" rel="noopener">자료 보기</a></li>
+          <li>산업통상부·KOTRA, '2026년 수출지원기반활용사업 참여기업 모집공고(긴급지원바우처 4차)' (2026.07.08, 무역보험 지원한도 1천만 원→2천만 원 확대) — <a href="https://www.exportvoucher.com/common.FileDownloadMobile.do?file_id=FILE_000000006809431&amp;sec_code=n1ILV&amp;type=2" target="_blank" rel="noopener">수출바우처</a></li>
+          <li>오더메이트, 무료 입점·판로 심사 신청서(지급 가능 성공보수 범위), 2026.12.20 기준 — <a href="https://ordermate.io.kr/#apply" target="_blank" rel="noopener">신청 페이지</a></li>
+        </ol>
+        <p class="sources__note">본문의 환율·통계·제도는 2026년 12월 20일 기준 공개 자료로 확인했습니다. 견적 예시는 가상의 수치이며 실제 거래 조건과 다릅니다. 환율·보험료·환급 요건은 수시로 바뀌므로 계약·가입 전에 거래 은행, 한국무역보험공사, 세무·관세 전문가의 최신 안내를 확인하시기 바랍니다.</p>
+      </section>
+
+      <section class="related" aria-labelledby="relatedTitle">
+        <p class="related__t" id="relatedTitle">함께 읽으면 좋은 글</p>
+        <div class="related-grid">
+          <a class="related-card" href="../export-proforma-invoice-contract-clause-guide/">
+            <span class="related-card__cat">수출 실무</span>
+            <strong>견적송장(PI) 한 장에 담아야 할 12가지 — 본오더에서 클레임까지 막는 계약 문구</strong>
+          </a>
+          <a class="related-card" href="../export-payment-tt-lc-dp-da-risk-guide/">
+            <span class="related-card__cat">수출 실무</span>
+            <strong>해외 바이어 결제 T/T·L/C·D/P·D/A 비교 — 미수금·무역사기를 막는 실전 원칙</strong>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <a class="brand" href="../../" aria-label="오더메이트 ORDERMATE 처음으로">
+        <img class="brand__logo" src="../../assets/img/ordermate-logo-dark.png" alt="오더메이트 ORDERMATE 중소기업 수출 오더 플랫폼" width="1052" height="391">
+      </a>
+      <p>국내외 판로를 찾지 못한 중소기업·소상공인·스타트업을 위한 B2B 오더 성사 플랫폼입니다. 무료 입점·판로 심사로 선발된 기업의 바이어 발굴부터 오더 성사까지 함께합니다.</p>
+    </div>
+    <nav aria-label="푸터 바로가기">
+      <p class="footer-title">바로가기</p>
+      <ul class="footer-nav">
+        <li><a href="../../#targets">지원 대상</a></li>
+        <li><a href="../../#board">오더 현황판</a></li>
+        <li><a href="../../#process">운영 프로세스</a></li>
+        <li><a href="../../#trust">신뢰의 원칙</a></li>
+        <li><a href="../../#faq">FAQ</a></li>
+        <li><a href="../">수출 인사이트</a></li>
+        <li><a href="https://ordermate.io.kr/#apply">무료 심사 신청</a></li>
+      </ul>
+    </nav>
+    <div class="footer-ops">
+      <p class="footer-title">운영 정보</p>
+      <p><strong>오더메이트 ORDERMATE</strong></p>
+      <p>운영사: 글로벌씨엔에스 (Global CNS)</p>
+      <p>대표: 정주필</p>
+      <p>사업자등록번호: 211-08-02448</p>
+      <p>통신판매업신고: 제 2012-서울서초-1425호</p>
+      <p>주소: 서울특별시 서초구 강남대로 365, 1709호 (06621)</p>
+      <p>이메일: <a href="mailto:info@ordermate.io.kr">info@ordermate.io.kr</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 ORDERMATE. All rights reserved.</p>
+    <p><a href="../../privacy/">개인정보처리방침</a> <span aria-hidden="true">·</span> 엑스포메이트 패밀리 브랜드</p>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

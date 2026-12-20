@@ -291,8 +291,8 @@
   background: var(--ink-2);
 }
 .kb-bar:nth-child(2) .kb-bar__fill { background: #23395B; }
-.kb-bar:nth-child(8) .kb-bar__fill,
-.kb-bar:nth-child(9) .kb-bar__fill {
+.kb-bar:nth-child(9) .kb-bar__fill,
+.kb-bar:nth-child(10) .kb-bar__fill {
   background: var(--orange);
 }
 .kb-bar__val {

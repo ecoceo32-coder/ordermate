@@ -37,6 +37,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="../assets/css/kbeauty.css">
+<link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="../assets/css/network-map.css">
 <link rel="preload" as="image" href="../assets/img/kbeauty/hero-kbeauty.jpg" fetchpriority="high">
 <script>document.documentElement.className += " js";</script>
 <script type="application/ld+json">
@@ -534,6 +536,39 @@
           <p class="kb-verify__v" data-ko="샘플·견적 1~3일 회신" data-en="1–3 day sample &amp; quote response">샘플·견적 1~3일 회신</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= GLOBAL MICRO-DISTRIBUTOR NETWORK ================= -->
+  <section class="section gn-section gn-section--bordered" id="global-network" aria-labelledby="gnTitle" data-gn-partner="../partner/">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow" data-ko="GLOBAL NETWORK · 전 세계 마이크로 총판" data-en="GLOBAL NETWORK · MICRO-DISTRIBUTORS WORLDWIDE">GLOBAL NETWORK · 전 세계 마이크로 총판</p>
+        <h2 class="h2" id="gnTitle" data-ko="지구 지도로 보는 전 세계 마이크로 총판 위치" data-en="Our global micro-distributor network, on one world map">지구 지도로 보는 전 세계 마이크로 총판 위치</h2>
+        <p class="lead" data-ko="도시를 클릭하면 점주와 주소가 표시됩니다. 파트너가 확정되어 운영 중인 도시는 진한 점, 아직 파트너를 기다리는 공략 도시는 연한 점으로 구분합니다." data-en="Click a city to see its partner details. Dark dots mark cities with a confirmed, operating partner; light dots mark target cities still recruiting a local partner.">도시를 클릭하면 점주와 주소가 표시됩니다. 파트너가 확정되어 운영 중인 도시는 진한 점, 아직 파트너를 기다리는 공략 도시는 연한 점으로 구분합니다.</p>
+      </div>
+
+      <div class="gn-panel">
+        <div class="gn-panel__bar">
+          <div class="gn-legend" aria-label="지도 범례" data-aria-ko="지도 범례" data-aria-en="Map legend">
+            <span class="gn-legend__item gn-legend__item--confirmed"><i aria-hidden="true"></i><span data-gn-legend-confirmed>확정 총판 0개 도시</span></span>
+            <span class="gn-legend__item gn-legend__item--recruiting"><i aria-hidden="true"></i><span data-gn-legend-recruiting>파트너 모집 중 28개 도시</span></span>
+          </div>
+          <p class="gn-panel__updated" data-gn-updated>기준일 2026-12-22</p>
+        </div>
+
+        <div class="gn-map" data-gn-map data-gn-src="../assets/data/partners-map.json" role="region" aria-label="전 세계 마이크로 총판 위치 지도" data-aria-ko="전 세계 마이크로 총판 위치 지도" data-aria-en="World map of OrderMate micro-distributors">
+          <p class="gn-map__loading" data-gn-loading><span data-ko="지도를 불러오는 중…" data-en="Loading the map…">지도를 불러오는 중…</span></p>
+        </div>
+
+        <div class="gn-fallback" data-gn-fallback hidden>
+          <p class="gn-fallback__msg" data-gn-fallback-msg>지도를 불러오지 못했습니다. 현재 파트너를 모집 중인 도시 목록입니다.</p>
+          <ul class="gn-fallback__list" data-gn-fallback-list></ul>
+        </div>
+      </div>
+
+      <p class="gn-note"><span data-ko="확정 총판은 점주 성명을 가린 형태(예: 홍**)와 본인이 동의한 범위의 주소만 표시하며, 모집 중인 도시는 파트너 확정 전까지 개인정보를 표시하지 않습니다." data-en="Confirmed partners are shown with a masked owner name (e.g. Hong**) and only the address they agreed to publish. Cities still recruiting show no personal details.">확정 총판은 점주 성명을 가린 형태(예: 홍**)와 본인이 동의한 범위의 주소만 표시하며, 모집 중인 도시는 파트너 확정 전까지 개인정보를 표시하지 않습니다.</span> <a href="../partner/" data-ko="도시별 파트너 지원 안내 →" data-en="Partner application by city →">도시별 파트너 지원 안내 →</a></p>
+      <noscript><p class="gn-note"><span data-ko="지도는 JavaScript가 켜진 환경에서 표시됩니다. 파트너 지원은 파트너 모집 페이지에서 하실 수 있습니다." data-en="The map requires JavaScript. You can apply as a partner on the Partner Program page.">지도는 JavaScript가 켜진 환경에서 표시됩니다. 파트너 지원은 파트너 모집 페이지에서 하실 수 있습니다.</span></p></noscript>
     </div>
   </section>
 
@@ -1178,6 +1213,7 @@
         <li><a href="../#board" data-ko="오더 현황판" data-en="Order Board">오더 현황판</a></li>
         <li><a href="../#process" data-ko="운영 프로세스" data-en="How It Works">운영 프로세스</a></li>
         <li><a href="../#trust" data-ko="신뢰의 원칙" data-en="Trust &amp; Safeguards">신뢰의 원칙</a></li>
+        <li><a href="#global-network" data-ko="글로벌 총판 지도" data-en="Global Network">글로벌 총판 지도</a></li>
         <li><a href="./" data-ko="K-Beauty B2B" data-en="K-Beauty B2B">K-Beauty B2B</a></li>
         <li><a href="../partner/" data-ko="파트너 모집" data-en="Partner Program">파트너 모집</a></li>
         <li><a href="../blog/" data-ko="수출 인사이트" data-en="Export Insights">수출 인사이트</a></li>
@@ -1205,5 +1241,7 @@
 <script src="../assets/js/intake.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/kbeauty.js"></script>
+<script src="../assets/vendor/leaflet/leaflet.js"></script>
+<script src="../assets/js/network-map.js"></script>
 </body>
 </html>

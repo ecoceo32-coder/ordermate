@@ -108,11 +108,13 @@
 - 2가지 운영 원칙: 100% 선결제(외상·위탁 없음) · 통관·인증 구분(자가사용 한도 vs CPNP·MoCRA·할랄 보유 브랜드 매칭)
 - 주의: ‘올리브영 입점 제품을 생산하는 제조사’는 납품 실적이 있는 OEM/ODM 제조사를 뜻하며, 올리브영 또는 특정 브랜드와의 제휴·동일 제품·동일 성분을 의미하지 않습니다.
 - 신청 폼: https://ordermate.io.kr/partner/#apply (성명, 이메일, 거주 국가·도시, 소속, 활동 채널, 희망 유형, 관심 품목, 한 줄 소개)
+- 글로벌 마이크로 총판 지도(#global-network, https://ordermate.io.kr/#global-network · https://ordermate.io.kr/kbeauty/#global-network): 세계 지도에서 파트너 모집 중인 도시(연한 점)와 확정되어 운영 중인 도시(진한 점)를 보여줍니다. 도시를 누르면 점주(가림)·주소·상태가 표시되며, 모집 중 도시는 ‘이 도시 파트너 지원’으로 파트너 신청 폼(거주 국가·도시 자동 입력)에 연결됩니다. 확정 총판은 본인 동의 범위의 정보만 공개합니다.
 
 ## 주요 페이지
 - 홈: https://ordermate.io.kr/
 - K-Beauty B2B 도매 마켓플레이스: https://ordermate.io.kr/kbeauty/ (English: https://ordermate.io.kr/kbeauty/?lang=en)
 - 파트너 모집(해외 현지 커뮤니티 마이크로 총판·공구 리더): https://ordermate.io.kr/partner/
+- 글로벌 마이크로 총판 지도: https://ordermate.io.kr/#global-network (K-Beauty: https://ordermate.io.kr/kbeauty/#global-network)
 - 수출 인사이트(블로그): https://ordermate.io.kr/blog/
 - 지원 대상: https://ordermate.io.kr/#targets
 - 이달의 오더 현황판: https://ordermate.io.kr/#board

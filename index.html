@@ -32,6 +32,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/css/network-map.css">
 <link rel="preload" as="image" href="assets/img/hero-jumbo-night.jpg" fetchpriority="high">
 <script>document.documentElement.className += " js";</script>
 <script type="application/ld+json">
@@ -142,6 +144,7 @@
       <a href="#targets">지원 대상</a>
       <a href="#process">운영 프로세스</a>
       <a href="#board">오더 현황판</a>
+      <a href="#global-network">글로벌 총판</a>
       <a href="#faq">FAQ</a>
       <a href="kbeauty/">K-Beauty B2B</a>
       <a href="partner/">파트너 모집</a>
@@ -265,6 +268,39 @@
       </dl>
     </div>
   </div>
+
+  <!-- ================= GLOBAL MICRO-DISTRIBUTOR NETWORK ================= -->
+  <section class="section section--soft gn-section" id="global-network" aria-labelledby="gnTitle" data-gn-partner="partner/">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">GLOBAL NETWORK · 전 세계 마이크로 총판</p>
+        <h2 class="h2" id="gnTitle">지구 지도로 보는<br>전 세계 마이크로 총판 위치</h2>
+        <p class="lead">도시를 클릭하면 점주와 주소가 표시됩니다. 파트너가 확정되어 운영 중인 도시는 진한 점, 아직 파트너를 기다리는 공략 도시는 연한 점으로 구분합니다.</p>
+      </div>
+
+      <div class="gn-panel">
+        <div class="gn-panel__bar">
+          <div class="gn-legend" aria-label="지도 범례">
+            <span class="gn-legend__item gn-legend__item--confirmed"><i aria-hidden="true"></i><span data-gn-legend-confirmed>확정 총판 0개 도시</span></span>
+            <span class="gn-legend__item gn-legend__item--recruiting"><i aria-hidden="true"></i><span data-gn-legend-recruiting>파트너 모집 중 28개 도시</span></span>
+          </div>
+          <p class="gn-panel__updated" data-gn-updated>기준일 2026-12-22</p>
+        </div>
+
+        <div class="gn-map" data-gn-map data-gn-src="assets/data/partners-map.json" role="region" aria-label="전 세계 마이크로 총판 위치 지도">
+          <p class="gn-map__loading" data-gn-loading>지도를 불러오는 중…</p>
+        </div>
+
+        <div class="gn-fallback" data-gn-fallback hidden>
+          <p class="gn-fallback__msg" data-gn-fallback-msg>지도를 불러오지 못했습니다. 현재 파트너를 모집 중인 도시 목록입니다.</p>
+          <ul class="gn-fallback__list" data-gn-fallback-list></ul>
+        </div>
+      </div>
+
+      <p class="gn-note">확정 총판은 점주 성명을 가린 형태(예: 홍**)와 본인이 동의한 범위의 주소만 표시하며, 모집 중인 도시는 파트너 확정 전까지 개인정보를 표시하지 않습니다. <a href="partner/">도시별 파트너 지원 안내 →</a></p>
+      <noscript><p class="gn-note">지도는 JavaScript가 켜진 환경에서 표시됩니다. 파트너 지원은 <a href="partner/">파트너 모집 페이지</a>에서 하실 수 있습니다.</p></noscript>
+    </div>
+  </section>
 
   <!-- ================= 3대 지원 대상 ================= -->
   <section class="section" id="targets" aria-labelledby="targetsTitle">
@@ -734,6 +770,7 @@
       <ul class="footer-nav">
         <li><a href="#targets">지원 대상</a></li>
         <li><a href="#board">오더 현황판</a></li>
+        <li><a href="#global-network">글로벌 총판 지도</a></li>
         <li><a href="#process">운영 프로세스</a></li>
         <li><a href="#trust">신뢰의 원칙</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -796,5 +833,7 @@
 
 <script src="assets/js/intake.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script src="assets/js/network-map.js"></script>
 </body>
 </html>

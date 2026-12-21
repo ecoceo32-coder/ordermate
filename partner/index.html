@@ -485,5 +485,29 @@
 <script src="../assets/js/intake.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/partner.js"></script>
+<script>
+/* 지도(#global-network)의 ‘이 도시 파트너 지원’ 링크(?city=&country=)로 들어오면 거주 국가·도시 칸을 미리 채웁니다. */
+(function () {
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var city = (q.get("city") || "").trim();
+    var country = (q.get("country") || "").trim();
+    if (!city && !country) return;
+    var field = document.getElementById("f-pt-country");
+    if (field && !field.value) {
+      field.value = [country, city].filter(Boolean).join(" ");
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    var apply = document.getElementById("apply");
+    if (apply && !window.location.hash) {
+      window.addEventListener("load", function () {
+        window.setTimeout(function () {
+          apply.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 60);
+      });
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

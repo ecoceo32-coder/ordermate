@@ -21,7 +21,7 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
 | `assets/trade-03-contract.jpg` | 신뢰의 원칙 섹션 사진 — 수출 컨테이너선 (1200x750, 16:10) |
 | `assets/img/og-ordermate.png` | Open Graph 대표 이미지 (1200x630) |
 | `assets/img/favicon.svg`, `apple-touch-icon.png` | 파비콘 |
-| `partner/index.html` | OrderMate Partner — 해외 한인 커뮤니티·유학생 대상 K-뷰티·K-푸드 현지 마이크로 총판·공동구매 리더 모집 페이지 (신청 폼 포함) |
+| `partner/index.html` | OrderMate Partner — 해외 현지 커뮤니티 운영자·셀러·리셀러 대상 K-뷰티·K-푸드 현지 마이크로 총판·공동구매 리더 모집 페이지 (신청 폼 포함) |
 | `assets/css/partner.css` | 파트너 페이지 스타일 (주간 에디토리얼 token 공유) |
 | `assets/js/partner.js` | 파트너 신청 폼 제출·성공 화면 (공용 Apps Script `homepage-intake` 전송) |
 | `blog/index.html` | 수출 인사이트 목록 (시드 3편 카드, 카테고리 필터, 상단 CTA) |

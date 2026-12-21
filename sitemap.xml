@@ -15,9 +15,15 @@
   </url>
   <url>
     <loc>https://ordermate.io.kr/blog/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ordermate.io.kr/blog/2026-k-beauty-export-annual-report/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ordermate.io.kr/blog/2026-japan-k-beauty-offline-wholesale-guide/</loc>

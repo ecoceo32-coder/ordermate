@@ -955,6 +955,40 @@
   text-underline-offset: 2px;
 }
 
+/* ---------- partner program callout ---------- */
+.kb-partner-cta {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 10px 10px 0;
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text);
+}
+.kb-partner-cta p {
+  margin: 0;
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.kb-partner-cta a {
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--orange);
+}
+.kb-partner-cta a:hover {
+  color: var(--orange-text);
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 1120px) {
   .kb-page .nav-toggle {

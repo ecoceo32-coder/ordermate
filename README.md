@@ -21,6 +21,9 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
 | `assets/trade-03-contract.jpg` | 신뢰의 원칙 섹션 사진 — 수출 컨테이너선 (1200x750, 16:10) |
 | `assets/img/og-ordermate.png` | Open Graph 대표 이미지 (1200x630) |
 | `assets/img/favicon.svg`, `apple-touch-icon.png` | 파비콘 |
+| `partner/index.html` | OrderMate Partner — 해외 한인 커뮤니티·유학생 대상 K-뷰티·K-푸드 현지 마이크로 총판·공동구매 리더 모집 페이지 (신청 폼 포함) |
+| `assets/css/partner.css` | 파트너 페이지 스타일 (주간 에디토리얼 token 공유) |
+| `assets/js/partner.js` | 파트너 신청 폼 제출·성공 화면 (공용 Apps Script `homepage-intake` 전송) |
 | `blog/index.html` | 수출 인사이트 목록 (시드 3편 카드, 카테고리 필터, 상단 CTA) |
 | `blog/2026-k-beauty-export-strategy/index.html` | 시드 1 — K-뷰티 수출 전략 (국가·품목 전략) |
 | `blog/2026-k-food-global-buyer-guide/index.html` | 시드 2 — K-푸드 바이어가 찾는 품목 5가지 (국가·품목 전략) |
@@ -37,6 +40,7 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
 - 저장처: 구글 시트 `홈페이지_통합_접수_DB`
 - 제출 즉시 서버가 대기번호(`OM-2026-0001` 형식, 오더메이트 접수 순번)를 발급해 응답 JSON `wait` 로 돌려주고,
   신청자 확인 메일 본문에 대기번호·심사 절차·준비 팁을 담아 발송합니다.
+- `partner/index.html` 신청 폼: `site: ordermate`, `form: K-뷰티·K-푸드 현지 마이크로 총판·공구 리더 신청` (성명·이메일·거주 국가·도시·소속·활동 채널·희망 유형·관심 품목·한 줄 소개·동의). 동일 웹앱·시트에 적재되며 접수 알림 메일 제목은 `[오더메이트] K-뷰티·K-푸드 현지 마이크로 총판·공구 리더 신청 접수 - 이름` 형식입니다.
 
 ### 확인 메일 (발신: 오더메이트 운영 관리자 계정)
 

@@ -61,6 +61,14 @@
       }
     },
     {
+      "@type": "Brand",
+      "@id": "https://ordermate.io.kr/kbeauty/#sagelab",
+      "name": "세이지랩",
+      "alternateName": ["Sage Lab", "Sage Lab by OrderMate", "세이지랩 (Sage Lab)"],
+      "description": "오더메이트의 K-뷰티 직공급 브랜드·스토어. 올리브영 입점 제품을 생산하는 제조사 기반의 K-뷰티를 직공급하며, 정식 총판 전용 스토어프론트를 지원합니다.",
+      "parentOrganization": {"@id": "https://ordermate.io.kr/#org"}
+    },
+    {
       "@type": "WebSite",
       "@id": "https://ordermate.io.kr/#website",
       "url": "https://ordermate.io.kr/",
@@ -84,7 +92,7 @@
       "@id": "https://ordermate.io.kr/kbeauty/#breadcrumb",
       "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "오더메이트", "item": "https://ordermate.io.kr/"},
-        {"@type": "ListItem", "position": 2, "name": "K-Beauty B2B", "item": "https://ordermate.io.kr/kbeauty/"}
+        {"@type": "ListItem", "position": 2, "name": "세이지랩 (Sage Lab) by 오더메이트 — K-Beauty B2B", "item": "https://ordermate.io.kr/kbeauty/"}
       ]
     },
     {
@@ -93,7 +101,8 @@
       "name": "OrderMate K-Beauty B2B Wholesale Marketplace",
       "serviceType": "K-뷰티 B2B 도매 매칭·수출 중개",
       "provider": {"@id": "https://ordermate.io.kr/#org"},
-      "description": "해외 소매숍·틱톡샵/아마존 셀러·로컬 총판과 한국 중소 K-뷰티 브랜드·제조사를 무재고·선금(T/T·L/C) 구조로 연결하는 B2B 도매 마켓플레이스. Track 1(검증된 국내 인기 중소·인디 브랜드)과 Track 2(미입점 실력파 인디 브랜드·CGMP/ISO22716 제조사)를 매칭합니다.",
+      "brand": {"@id": "https://ordermate.io.kr/kbeauty/#sagelab"},
+      "description": "세이지랩 (Sage Lab) by 오더메이트 — 오더메이트의 K-뷰티 직공급 브랜드·스토어로서 해외 소매숍·틱톡샵/아마존 셀러·로컬 총판과 한국 중소 K-뷰티 브랜드·제조사를 무재고·선금(T/T·L/C) 구조로 연결하는 B2B 도매 마켓플레이스. Track 1(검증된 국내 인기 중소·인디 브랜드)과 Track 2(미입점 실력파 인디 브랜드·CGMP/ISO22716 제조사)를 매칭합니다.",
       "areaServed": ["United States", "Poland", "France", "United Kingdom", "Netherlands", "UAE", "Japan", "Southeast Asia", "Worldwide"],
       "audience": [
         {"@type": "BusinessAudience", "name": "해외 소매숍·틱톡샵/아마존 셀러·로컬 총판"},
@@ -163,7 +172,7 @@
       <a href="../#process" data-ko="운영 프로세스" data-en="How It Works">운영 프로세스</a>
       <a href="../#board" data-ko="오더 현황판" data-en="Order Board">오더 현황판</a>
       <a href="../#faq" data-ko="FAQ" data-en="FAQ">FAQ</a>
-      <a href="./" aria-current="page" data-ko="K-Beauty B2B" data-en="K-Beauty B2B">K-Beauty B2B</a>
+      <a href="./" aria-current="page" data-ko="세이지랩 (K-뷰티)" data-en="Sage Lab (K-Beauty)">세이지랩 (K-뷰티)</a>
       <a href="../partner/" data-ko="파트너 모집" data-en="Partner Program">파트너 모집</a>
       <a href="../blog/" data-ko="수출 인사이트" data-en="Export Insights">수출 인사이트</a>
     </nav>
@@ -182,11 +191,35 @@
 
 <main id="main">
 
+  <!-- ================= SAGE LAB BRAND BANNER ================= -->
+  <section class="kb-sage" aria-labelledby="kbSageTitle">
+    <div class="wrap">
+      <div class="kb-sage__inner">
+        <div class="kb-sage__brand">
+          <p class="kb-sage__eyebrow" data-ko="SAGE LAB by ORDERMATE · K-BEAUTY DIRECT SUPPLY" data-en="SAGE LAB by ORDERMATE · K-BEAUTY DIRECT SUPPLY">SAGE LAB by ORDERMATE · K-BEAUTY DIRECT SUPPLY</p>
+          <p class="kb-sage__name" id="kbSageTitle" data-ko="세이지랩 (Sage Lab) by 오더메이트" data-en="Sage Lab by OrderMate">세이지랩 (Sage Lab) by 오더메이트</p>
+          <p class="kb-sage__sub" data-ko="오더메이트의 K-뷰티 직공급 브랜드·스토어" data-en="OrderMate’s direct-supply K-Beauty brand &amp; store">오더메이트의 K-뷰티 직공급 브랜드·스토어</p>
+        </div>
+        <ul class="kb-sage__roles">
+          <li>
+            <p class="kb-sage__role" data-ko="오더메이트 (OrderMate)" data-en="OrderMate">오더메이트 (OrderMate)</p>
+            <p class="kb-sage__desc" data-ko="B2B 무역·수출 오더 전체를 잇는 플랫폼" data-en="The platform that connects the full B2B trade &amp; export order process">B2B 무역·수출 오더 전체를 잇는 플랫폼</p>
+          </li>
+          <li>
+            <p class="kb-sage__role" data-ko="세이지랩 (Sage Lab)" data-en="Sage Lab">세이지랩 (Sage Lab)</p>
+            <p class="kb-sage__desc" data-ko="오더메이트의 K-뷰티 직공급 브랜드·스토어. 올리브영 입점 제품을 생산하는 제조사 기반, 정식 총판 전용 스토어프론트 지원." data-en="OrderMate’s direct-supply K-Beauty brand &amp; store — built on manufacturers that produce for a leading domestic beauty channel, with a dedicated storefront for Authorized Distributors.">오더메이트의 K-뷰티 직공급 브랜드·스토어. 올리브영 입점 제품을 생산하는 제조사 기반, 정식 총판 전용 스토어프론트 지원.</p>
+          </li>
+        </ul>
+      </div>
+      <p class="kb-sage__disc" data-ko="‘올리브영 입점 제품을 생산하는 제조사’는 국내 대표 뷰티 채널에 납품 실적이 있는 중소·중견 OEM/ODM 제조사를 뜻하며, 올리브영과의 제휴나 동일 제품·동일 성분을 의미하지 않습니다." data-en="“Manufacturers that produce for a leading domestic beauty channel” means SME and mid-sized Korean OEM/ODM makers with a supply record to that channel — not an affiliation with Olive Young, nor the same product or formula as any specific brand.">‘올리브영 입점 제품을 생산하는 제조사’는 국내 대표 뷰티 채널에 납품 실적이 있는 중소·중견 OEM/ODM 제조사를 뜻하며, 올리브영과의 제휴나 동일 제품·동일 성분을 의미하지 않습니다.</p>
+    </div>
+  </section>
+
   <!-- ================= HERO ================= -->
   <section class="kb-hero" aria-labelledby="kbHeroTitle">
     <div class="wrap kb-hero__grid">
       <div class="kb-hero__copy">
-        <p class="eyebrow" data-ko="ORDERMATE K-BEAUTY B2B" data-en="ORDERMATE K-BEAUTY B2B">ORDERMATE K-BEAUTY B2B</p>
+        <p class="eyebrow" data-ko="SAGE LAB by ORDERMATE · K-BEAUTY B2B" data-en="SAGE LAB by ORDERMATE · K-BEAUTY B2B">SAGE LAB by ORDERMATE · K-BEAUTY B2B</p>
         <h1 id="kbHeroTitle">
           <span data-ko="OrderMate K-Beauty B2B" data-en="OrderMate K-Beauty B2B">OrderMate K-Beauty B2B</span><br>
           <span class="kb-hero__accent" data-ko="Wholesale Marketplace" data-en="Wholesale Marketplace">Wholesale Marketplace</span>
@@ -1214,7 +1247,7 @@
         <li><a href="../#process" data-ko="운영 프로세스" data-en="How It Works">운영 프로세스</a></li>
         <li><a href="../#trust" data-ko="신뢰의 원칙" data-en="Trust &amp; Safeguards">신뢰의 원칙</a></li>
         <li><a href="#global-network" data-ko="글로벌 총판 지도" data-en="Global Network">글로벌 총판 지도</a></li>
-        <li><a href="./" data-ko="K-Beauty B2B" data-en="K-Beauty B2B">K-Beauty B2B</a></li>
+        <li><a href="./" data-ko="세이지랩 (K-뷰티)" data-en="Sage Lab (K-Beauty)">세이지랩 (K-뷰티)</a></li>
         <li><a href="../partner/" data-ko="파트너 모집" data-en="Partner Program">파트너 모집</a></li>
         <li><a href="../blog/" data-ko="수출 인사이트" data-en="Export Insights">수출 인사이트</a></li>
         <li><a href="#buyer-form" data-ko="도매·입점 문의" data-en="Wholesale · Apply">도매·입점 문의</a></li>

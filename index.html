@@ -33,8 +33,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="assets/css/network-map.css">
+<link rel="stylesheet" href="assets/css/network.css">
 <link rel="preload" as="image" href="assets/img/hero-jumbo-night.jpg" fetchpriority="high">
 <script>document.documentElement.className += " js";</script>
 <script type="application/ld+json">
@@ -118,7 +117,7 @@
         {
           "@type": "Question",
           "name": "선발되지 않아도 불이익이 있나요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "없습니다. 탈락이 아니라 순번 대기·준비중 상태로 관리합니다. 대기 순번을 유지한 채 준비도 보완 가이드를 안내드리고, 영문 소개서·인증·샘플·견적 대응이 갖춰지면 다시 심사합니다."}
+          "acceptedAnswer": {"@type": "Answer", "text": "없습니다. 탈락이 아니라 순번 대기 상태로 관리합니다. 대기 순번을 유지한 채 준비도 보완 가이드를 안내드리고, 영문 소개서·인증·샘플·견적 대응이 갖춰지면 다시 심사합니다."}
         },
         {
           "@type": "Question",
@@ -154,10 +153,10 @@
       <a href="#targets">지원 대상</a>
       <a href="#process">운영 프로세스</a>
       <a href="#board">오더 현황판</a>
-      <a href="#global-network">글로벌 총판</a>
+      <a href="#global-network">글로벌 네트워크</a>
       <a href="#faq">FAQ</a>
       <a href="kbeauty/">세이지랩 (K-뷰티)</a>
-      <a href="partner/">파트너 모집</a>
+      <a href="partner/">파트너 프로그램</a>
       <a href="blog/">수출 인사이트</a>
     </nav>
     <div class="header__actions">
@@ -287,36 +286,46 @@
     </div>
   </div>
 
-  <!-- ================= GLOBAL MICRO-DISTRIBUTOR NETWORK ================= -->
-  <section class="section section--soft gn-section" id="global-network" aria-labelledby="gnTitle" data-gn-partner="partner/">
+  <!-- ================= GLOBAL BUYER & DISTRIBUTOR NETWORK ================= -->
+  <section class="section section--soft gn-section" id="global-network" aria-labelledby="gnTitle">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">GLOBAL NETWORK · 전 세계 마이크로 총판</p>
-        <h2 class="h2" id="gnTitle">지구 지도로 보는<br>전 세계 마이크로 총판 위치</h2>
-        <p class="lead">도시를 클릭하면 점주와 주소가 표시됩니다. 파트너가 확정되어 운영 중인 도시는 진한 점, 아직 파트너를 기다리는 공략 도시는 연한 점으로 구분합니다.</p>
+        <p class="eyebrow">GLOBAL NETWORK · 글로벌 바이어·총판 네트워크</p>
+        <h2 class="h2" id="gnTitle">공개 출처로 직접 구축한<br>글로벌 바이어·총판 DB <span class="bnet-accent">452곳+</span></h2>
+        <p class="lead">K-뷰티·K-푸드·K-패션·산업기계 4대 품목의 해외 바이어·총판 데이터베이스를 보유하고 있습니다. 글로벌번역 5,000명 현지 코디·통번역 네트워크와 함께, 품목과 국가에 맞는 바이어를 골라 직접 연결합니다.</p>
       </div>
 
-      <div class="gn-panel">
-        <div class="gn-panel__bar">
-          <div class="gn-legend" aria-label="지도 범례">
-            <span class="gn-legend__item gn-legend__item--confirmed"><i aria-hidden="true"></i><span data-gn-legend-confirmed>확정 총판 0개 도시</span></span>
-            <span class="gn-legend__item gn-legend__item--recruiting"><i aria-hidden="true"></i><span data-gn-legend-recruiting>파트너 모집 중 28개 도시</span></span>
-          </div>
-          <p class="gn-panel__updated" data-gn-updated>기준일 2026-12-22</p>
-        </div>
+      <ul class="bnet-grid">
+        <li class="bnet-card bnet-card--total">
+          <p class="bnet-card__k">TOTAL BUYER &amp; DISTRIBUTOR DB</p>
+          <p class="bnet-card__v">452곳+</p>
+          <h3 class="bnet-card__t">글로벌 바이어·총판 DB</h3>
+          <p class="bnet-card__d">해외 바이어·총판·대리점 누적 DB (2026.12.20 기준)</p>
+        </li>
+        <li class="bnet-card">
+          <p class="bnet-card__k">DISTRIBUTORS · AGENTS</p>
+          <p class="bnet-card__v">113곳</p>
+          <h3 class="bnet-card__t">해외 총판·대리점</h3>
+          <p class="bnet-card__d">K-뷰티 29 · K-패션 25 · K-푸드 30 · 산업기계 29</p>
+        </li>
+        <li class="bnet-card">
+          <p class="bnet-card__k">K-BEAUTY · 6 GROWTH MARKETS</p>
+          <p class="bnet-card__v">54곳</p>
+          <h3 class="bnet-card__t">K-뷰티 급성장 6개국 도매·총판</h3>
+          <p class="bnet-card__d">폴란드 · UAE · 프랑스 · 영국 · 네덜란드 · 미국</p>
+        </li>
+        <li class="bnet-card">
+          <p class="bnet-card__k">K-BEAUTY FESTIVAL · 13 COUNTRIES</p>
+          <p class="bnet-card__v">99곳</p>
+          <h3 class="bnet-card__t">「2027 K-뷰티 &amp; 윈터 웰니스 페스티벌」 초청 바이어</h3>
+          <p class="bnet-card__d">13개국에서 초청한 K-뷰티·웰니스 바이어</p>
+        </li>
+      </ul>
 
-        <div class="gn-map" data-gn-map data-gn-src="assets/data/partners-map.json" role="region" aria-label="전 세계 마이크로 총판 위치 지도">
-          <p class="gn-map__loading" data-gn-loading>지도를 불러오는 중…</p>
-        </div>
-
-        <div class="gn-fallback" data-gn-fallback hidden>
-          <p class="gn-fallback__msg" data-gn-fallback-msg>지도를 불러오지 못했습니다. 현재 파트너를 모집 중인 도시 목록입니다.</p>
-          <ul class="gn-fallback__list" data-gn-fallback-list></ul>
-        </div>
+      <div class="bnet-foot">
+        <p class="bnet-note">모든 바이어 정보는 공개된 기업·담당자 출처를 바탕으로 직접 수집·구축했으며, 품목·국가·인증 요건에 맞춰 선별해 컨택합니다.</p>
+        <p class="bnet-links"><a href="kbeauty/">세이지랩 (K-뷰티) 보기 →</a> <span aria-hidden="true">·</span> <a href="partner/">글로벌 유통 파트너 프로그램 →</a></p>
       </div>
-
-      <p class="gn-note">확정 총판은 점주 성명을 가린 형태(예: 홍**)와 본인이 동의한 범위의 주소만 표시하며, 모집 중인 도시는 파트너 확정 전까지 개인정보를 표시하지 않습니다. <a href="partner/">도시별 파트너 지원 안내 →</a></p>
-      <noscript><p class="gn-note">지도는 JavaScript가 켜진 환경에서 표시됩니다. 파트너 지원은 <a href="partner/">파트너 모집 페이지</a>에서 하실 수 있습니다.</p></noscript>
     </div>
   </section>
 
@@ -622,7 +631,7 @@
         </details>
         <details class="faq-item">
           <summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-t">선발되지 않아도 불이익이 있나요?</span><span class="faq-ic" aria-hidden="true"></span></summary>
-          <div class="faq-a"><p>없습니다. 탈락이 아니라 「순번 대기 · 준비중」 상태로 관리합니다. 대기 순번을 유지한 채 준비도 보완 가이드를 안내드리고, 영문 소개서·인증·샘플·견적 대응이 갖춰지면 다시 심사합니다.</p></div>
+          <div class="faq-a"><p>없습니다. 탈락이 아니라 「순번 대기」 상태로 관리합니다. 대기 순번을 유지한 채 준비도 보완 가이드를 안내드리고, 영문 소개서·인증·샘플·견적 대응이 갖춰지면 다시 심사합니다.</p></div>
         </details>
         <details class="faq-item">
           <summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-t">소개된 바이어와 직접 계약하면 어떻게 되나요?</span><span class="faq-ic" aria-hidden="true"></span></summary>
@@ -788,12 +797,12 @@
       <ul class="footer-nav">
         <li><a href="#targets">지원 대상</a></li>
         <li><a href="#board">오더 현황판</a></li>
-        <li><a href="#global-network">글로벌 총판 지도</a></li>
+        <li><a href="#global-network">글로벌 바이어 네트워크</a></li>
         <li><a href="#process">운영 프로세스</a></li>
         <li><a href="#trust">신뢰의 원칙</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="kbeauty/">세이지랩 (K-뷰티)</a></li>
-        <li><a href="partner/">파트너 모집</a></li>
+        <li><a href="partner/">파트너 프로그램</a></li>
         <li><a href="blog/">수출 인사이트</a></li>
         <li><a href="#apply">무료 심사 신청</a></li>
       </ul>
@@ -851,7 +860,5 @@
 
 <script src="assets/js/intake.js"></script>
 <script src="assets/js/site.js"></script>
-<script src="assets/vendor/leaflet/leaflet.js"></script>
-<script src="assets/js/network-map.js"></script>
 </body>
 </html>

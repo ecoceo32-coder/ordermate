@@ -21,13 +21,10 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
 | `assets/trade-03-contract.jpg` | 신뢰의 원칙 섹션 사진 — 수출 컨테이너선 (1200x750, 16:10) |
 | `assets/img/og-ordermate.png` | Open Graph 대표 이미지 (1200x630) |
 | `assets/img/favicon.svg`, `apple-touch-icon.png` | 파비콘 |
-| `partner/index.html` | OrderMate Partner — 해외 현지 커뮤니티 운영자·셀러·리셀러 대상 K-뷰티·K-푸드 현지 마이크로 총판·공동구매 리더 모집 페이지 (신청 폼 포함)
+| `partner/index.html` | OrderMate Partner — 해외 현지 커뮤니티 운영자·셀러·리셀러 대상 K-뷰티·K-푸드 현지 지역 총판·공동구매 리더 프로그램 페이지 (신청 폼 포함)
 | `assets/css/partner.css` | 파트너 페이지 스타일 (주간 에디토리얼 token 공유) |
+| `assets/css/network.css` | `#global-network` 글로벌 바이어·총판 네트워크 스타일 — 팩트 카드 4장(`.bnet-grid`)·하단 안내(`.bnet-foot`) |
 | `assets/js/partner.js` | 파트너 신청 폼 제출·성공 화면 (공용 Apps Script `homepage-intake` 전송) |
-| `assets/data/partners-map.json` | 전 세계 마이크로 총판 지도 데이터(단일 파일). `points[]` 항목: `id`, `city`, `city_en`, `country`, `country_en`, `lat`, `lng`, `status`(`confirmed`\|`recruiting`), `owner_masked`, `address`, `address_en`, `note`, `note_en` |
-| `assets/js/network-map.js` | `#global-network` 세계 지도 렌더링 — `partners-map.json` fetch, Leaflet 마커·도시 라벨(충돌 시 자동 숨김)·클릭 팝업, 모집 중 도시 `[이 도시 파트너 지원]` → `/partner/?city=도시&country=국가`, K-Beauty EN 전환 연동 |
-| `assets/css/network-map.css` | 지도 섹션·패널·마커(확정 진한 초록 점 / 모집 중 연한 점)·라벨·팝업 스타일 |
-| `assets/vendor/leaflet/` | Leaflet 1.9.4 셀프호스팅(BSD-2-Clause, `LICENSE` 포함) — JS·CSS·이미지 |
 | `blog/index.html` | 수출 인사이트 목록 (시드 3편 카드, 카테고리 필터, 상단 CTA) |
 | `blog/2026-k-beauty-export-strategy/index.html` | 시드 1 — K-뷰티 수출 전략 (국가·품목 전략) |
 | `blog/2026-k-food-global-buyer-guide/index.html` | 시드 2 — K-푸드 바이어가 찾는 품목 5가지 (국가·품목 전략) |
@@ -51,16 +48,18 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
 제목: `[오더메이트] 무료 입점·판로 심사 신청 접수 확인`
 본문: 대기번호, 심사 절차 4단계, 준비 팁.
 
-## 글로벌 마이크로 총판 지도 (2026-12-22)
+## 글로벌 바이어·총판 네트워크 (#global-network, 2026-12-22)
 
-- 배치: 메인 `/#global-network` (히어로 지표 아래·3대 지원 대상 위) · `/kbeauty/#global-network` (두 트랙 소싱 아래·쇼룸 위, KO/EN 전환 연동). 메인 상단 내비·푸터에 `글로벌 총판` 링크.
-- 지도: Leaflet 1.9.4(셀프호스팅, `assets/vendor/leaflet/`) + OpenStreetMap 표준 타일(API 키 없음, CSS로 연회색 데이라이트 톤 보정). 지도 스크롤 확대는 막고(+/− 버튼·핀치만), sticky 헤더 아래로 지도 컨트롤이 올라오지 않도록 `.gn-map { z-index: 0 }`.
-- 데이터는 `assets/data/partners-map.json` 한 파일만 고칩니다.
-  - **모집 중 도시**(`status: "recruiting"`): 연한 점. 클릭 시 `점주 모집 중` / `주소 파트너 확정 시 공개` / `상태 파트너 모집 중` + `[이 도시 파트너 지원]` 버튼 → `/partner/?city=도시&country=국가`.
-  - **확정 총판**(`status: "confirmed"`): 진한 초록 점(펄스). 클릭 시 `점주 홍**` / `주소 ...` / `상태 운영 중`. 확정 시 해당 항목의 `status`를 `confirmed`로 바꾸고 `owner_masked`(예: `홍**`)·`address`·`address_en`·`note`를 채웁니다. 새 도시는 객체 1개를 `points`에 추가하면 지도에 바로 반영됩니다.
-  - **원칙**: 파트너 본인 동의 없이 실명·상세 주소를 입력하지 않습니다(점주는 성 1자 + `**` 가림, 주소는 동의한 범위만). 확정 전에는 가짜 점주·주소를 넣지 않습니다. 커뮤니티·유학 관련 비공개 노하우 문구는 쓰지 않습니다(기존 커밋 `46d5349` 규칙).
+- 2026-12-22 저녁, `확정 총판 0개 도시`·`파트너 모집 중 28개 도시` 지도를 **걷어내고** 공개 출처로 직접 구축한 팩트 기반 섹션으로 교체했습니다(사용자 지시: "마이크로 총판 준비중이라고 하면 안 될 것 같아. 준비중 없애는 것이 좋겠다").
+- 배치: 메인 `/#global-network` (히어로 지표 아래·3대 지원 대상 위) · `/kbeauty/#global-network` (두 트랙 소싱 아래·쇼룸 위, KO/EN 전환 연동). 메인 상단 내비·푸터에 `글로벌 네트워크` / `글로벌 바이어 네트워크` 링크.
+- 팩트 카드 4장 (기준일 2026-12-20, 공개 출처 직접 구축 DB):
+  - 글로벌 바이어·총판 DB **452곳+** (해외 바이어·총판·대리점 누적)
+  - 해외 총판·대리점 **113곳** — K-뷰티 29 · K-패션 25 · K-푸드 30 · 산업기계 29
+  - K-뷰티 급성장 6개국 도매·총판 **54곳** — 폴란드 · UAE · 프랑스 · 영국 · 네덜란드 · 미국
+  - 「2027 K-뷰티 & 윈터 웰니스 페스티벌」 초청 바이어 **99곳** (13개국)
+- 삭제한 지도 자산: `assets/data/partners-map.json`, `assets/js/network-map.js`, `assets/css/network-map.css`, `assets/vendor/leaflet/`.
+- `partner/index.html`의 신청 폼 `data-form-name`은 접수 시트·관리자 알림 메일 제목·자동 회신 감시(`✉️-오더메이트-파트너-총판-공구-리더-신청-자동-회신`)와 연동되는 내부 식별자라서 `K-뷰티·K-푸드 현지 마이크로 총판·공구 리더 신청` 값을 **유지**했습니다(화면 문구는 모두 `지역 총판`으로 정리). 이 값을 바꾸면 같은 시트·알림 감시 쪽도 함께 바꿔야 합니다.
 - `/partner/?city=&country=`로 들어오면 파트너 페이지가 `거주 국가·도시` 칸을 미리 채우고 신청 섹션(`#apply`)으로 이동합니다(폼 항목·구조는 변경 없음).
-- 향후 확정 총판이 생기면 공개 동의(점주 이름 가림·주소 공개 범위)를 받는 체크박스를 파트너 신청 폼에 추가하는 것이 다음 단계입니다.
 
 ## 검색 등록 (SEO · GEO)
 

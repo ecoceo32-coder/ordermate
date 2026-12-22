@@ -23,7 +23,11 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
 | `assets/img/favicon.svg`, `apple-touch-icon.png` | 파비콘 |
 | `partner/index.html` | OrderMate Partner — 해외 현지 커뮤니티 운영자·셀러·리셀러 대상 K-뷰티·K-푸드 현지 지역 총판·공동구매 리더 프로그램 페이지 (신청 폼 포함)
 | `assets/css/partner.css` | 파트너 페이지 스타일 (주간 에디토리얼 token 공유) |
-| `assets/css/network.css` | `#global-network` 글로벌 바이어·총판 네트워크 스타일 — 팩트 카드 4장(`.bnet-grid`)·하단 안내(`.bnet-foot`) |
+| `assets/css/network.css` | `#global-network` 글로벌 바이어·총판 네트워크 스타일 — 팩트 카드 4장(`.bnet-grid`) · 세계 지도 카드(`.gn-mapcard`, Leaflet 커스텀 핀·클러스터·팝업) · 하단 안내(`.bnet-foot`) |
+| `assets/js/network-map.js` | `#global-network` 세계 지도 스크립트 — `assets/data/global-network.json`의 국가별 보유 DB 건수로 원형 마커(크기∝√건수, 급성장 6개국 오렌지 · 그 외 네이비), 겹치는 원은 클러스터(클릭 시 확대), 국가 클릭 시 팝업(국기·건수·대표 품목), `/kbeauty/` KO/EN 전환 연동 |
+| `assets/data/global-network.json` | 국가별 집계 데이터 27개국 · 506곳 (2026-12-20 기준, 6개 바이어·총판 DB 통합·중복 0, 개인정보·연락처 미포함) |
+| `assets/img/flags/*.png` | 팝업용 국가 국기 이미지 27개국 (flagcdn w80, 이모지 0건) |
+| `assets/vendor/leaflet/` | Leaflet 1.9.4 자체 호스팅 (지도 타일은 Esri World Light Gray Canvas — 키 없음) |
 | `assets/js/partner.js` | 파트너 신청 폼 제출·성공 화면 (공용 Apps Script `homepage-intake` 전송) |
 | `blog/index.html` | 수출 인사이트 목록 (시드 3편 카드, 카테고리 필터, 상단 CTA) |
 | `blog/2026-k-beauty-export-strategy/index.html` | 시드 1 — K-뷰티 수출 전략 (국가·품목 전략) |
@@ -57,7 +61,13 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
   - 해외 총판·대리점 **113곳** — K-뷰티 29 · K-패션 25 · K-푸드 30 · 산업기계 29
   - K-뷰티 급성장 6개국 도매·총판 **54곳** — 폴란드 · UAE · 프랑스 · 영국 · 네덜란드 · 미국
   - 「2027 K-뷰티 & 윈터 웰니스 페스티벌」 초청 바이어 **99곳** (13개국)
-- 삭제한 지도 자산: `assets/data/partners-map.json`, `assets/js/network-map.js`, `assets/css/network-map.css`, `assets/vendor/leaflet/`.
+- 삭제한 지도 자산: `assets/data/partners-map.json`, `assets/css/network-map.css` (기존 모집 도시용 지도). `assets/vendor/leaflet/`는 2026-12-22 밤 세계 지도 복원과 함께 다시 추가했습니다.
+- **2026-12-22 21:51 지도 복원(사용자 피드백 "지도가 없어짐" · "예쁘게 해주세요")**: 4장 팩트 카드 바로 아래에 `assets/data/global-network.json` 기반 세계 지도를 다시 넣었습니다.
+  - 데이터: 6개 DB(`급성장 6개국` · `페스티벌 13개국` · `시드 1차` · `해외총판대리점 K-뷰티·K-패션` · `해외총판대리점 K-푸드·산업기계` · `고수익 타깃 3차`)를 국가별로 집계 — 27개국 · 506곳, 데이터셋 간 중복 0, 개인정보·이메일·전화번호 0건. `UAE`는 `아랍에미리트`로 합산, `태국·말레이시아(법인 홍콩)` 1건은 태국으로 집계. 실제 보유 0건인 국가(중국·호주 등)는 핀 없음.
+  - 디자인: 밝은 주간 톤의 Esri World Light Gray Canvas 타일 + 숫자가 보이는 원형 마커(지름 ∝ √건수, 24~52px · 흰 테두리+드롭섀도), 급성장 6개국(미국·아랍에미리트·폴란드·영국·프랑스·네덜란드)은 오렌지(`#E86723`), 그 외는 딥 네이비(`#10233D`). 겹치는 원은 `N개국` 클러스터로 묶고 클릭 시 확대(최대 4.5).
+  - 팝업: 국기(자체 호스팅 PNG) · 국가명(KO/EN) · 굵은 건수(`67곳`/`67 records`) · 대표 품목 태그(건수 포함, 상위 4개+`+N`, 전체는 툴팁) · 개인정보 비공개 안내 · CTA(홈 `#apply` / K-뷰티 `#buyer-form`).
+  - 모바일(≤520px): 세계 지도 클러스터 뷰(라벨은 확대 시 표시), 팝업 컴팩트 스타일로 지도 안에 전체 표시. /kbeauty/ EN 전환 시 범례·요약·마커명·팝업·zoom 버튼 라벨까지 전환.
+  - 금지 문구 0건: `확정 총판 0개 도시`·`파트너 모집 중 28개 도시`·`마이크로 총판`·`준비중` (화면 문구).
 - `partner/index.html`의 신청 폼 `data-form-name`은 접수 시트·관리자 알림 메일 제목·자동 회신 감시(`✉️-오더메이트-파트너-총판-공구-리더-신청-자동-회신`)와 연동되는 내부 식별자라서 `K-뷰티·K-푸드 현지 마이크로 총판·공구 리더 신청` 값을 **유지**했습니다(화면 문구는 모두 `지역 총판`으로 정리). 이 값을 바꾸면 같은 시트·알림 감시 쪽도 함께 바꿔야 합니다.
 - `/partner/?city=&country=`로 들어오면 파트너 페이지가 `거주 국가·도시` 칸을 미리 채우고 신청 섹션(`#apply`)으로 이동합니다(폼 항목·구조는 변경 없음).
 

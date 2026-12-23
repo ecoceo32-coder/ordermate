@@ -1,5 +1,6 @@
 /* ORDERMATE REFERRAL — ordermate.io.kr/referral/
    - 레퍼럴 코드(s_ / b_) & 공유 링크 발급기 (클라이언트 즉시 동작)
+   - 안내 멘트+링크 복사: 본인 코드(?ref=s_코드)가 박힌 카톡용 안내 멘트 통째로 복사 (KO/EN)
    - data/referrals.json 정적 현황 렌더링 (?code=s_코드 필터 지원, 개인 연락처 비노출)
    - KO / EN 전환 */
 (function () {
@@ -7,6 +8,7 @@
 
   var BASE = "https://ordermate.io.kr";
   var SAMPLE_URL = BASE + "/everytoktok/?lang=ko";
+  var SAMPLE_URL_EN = BASE + "/everytoktok/?lang=en";
   var DATA_URLS = ["../data/referrals.json", "./data/referrals.json"];
   var LANG_KEY = "om_rf_lang";
   var RECENT_KEY = "om_rf_recent";
@@ -20,11 +22,11 @@
       emptyCode: "s_—",
       copied: "복사했습니다.",
       copyLinkDone: "전용 입점 신청 링크를 복사했습니다.",
-      copyShareDone: "카톡 공유 문구를 통째로 복사했습니다. 카톡에 그대로 붙여넣으세요.",
+      copyMsgDone: "안내 멘트와 전용 링크를 통째로 복사했습니다. 카톡에 그대로 붙여넣으세요.",
       copyDashDone: "파트너 전용 대시보드 링크를 복사했습니다.",
       copyFail: "복사에 실패했습니다. 링크 칸을 길게 눌러 직접 복사해 주세요.",
       copiedBtn: "복사됨",
-      previewEmpty: "영문 이니셜을 입력하면 카톡 공유 문구가 여기에 표시됩니다.",
+      previewEmpty: "영문 이니셜을 입력하면 카톡에 붙여넣을 안내 멘트가 여기에 표시됩니다.",
       recentTitle: "",
       emptyTitle: "등록된 실적 0건 — 첫 추천 접수 시 자동 집계됩니다.",
       emptyDesc: "제조사가 전용 링크(?ref=s_코드)로 입점 신청서를 제출하면 이곳에 자동으로 표시됩니다.",
@@ -43,11 +45,11 @@
       emptyCode: "s_—",
       copied: "Copied.",
       copyLinkDone: "Copied the dedicated application link.",
-      copyShareDone: "Copied the ready-to-paste KakaoTalk message.",
+      copyMsgDone: "Copied the message and your dedicated link. Paste it into KakaoTalk as is.",
       copyDashDone: "Copied the partner dashboard link.",
       copyFail: "Copy failed. Press and hold the link field to copy it manually.",
       copiedBtn: "Copied",
-      previewEmpty: "Type English initials to see the share message here.",
+      previewEmpty: "Type English initials to see the message for KakaoTalk here.",
       recentTitle: "",
       emptyTitle: "No records yet — the first referred application will appear here.",
       emptyDesc: "When a manufacturer submits the application form through a dedicated link (?ref=s_code), it appears here automatically.",
@@ -161,8 +163,14 @@
     return code.indexOf("b_") === 0 ? "b_" : "s_";
   }
 
-  function buildShare(code) {
+  /* 안내 멘트 + 본인 전용 링크(?ref=code) — 카톡에 그대로 붙여넣는 카피.
+     - 제조사 소개 파트너(s_): 제조사 대표에게 보내는 안내 멘트 (KO / EN)
+     - 바이어 추천(b_): 해외 바이어 문의 트랙 안내 (영문) */
+  function buildGuideMessage(code) {
+    var link = BASE + "/kbeauty/?ref=" + code;
+
     if (codePrefix(code) === "b_") {
+      // 바이어 추천(b_)은 해외 바이어에게 전달하는 트랙이라 언어와 관계없이 영문 문구를 씁니다.
       return [
         "OrderMate is a B2B export platform connecting Korean K-beauty manufacturers directly with overseas buyers.",
         "",
@@ -170,24 +178,38 @@
         SAMPLE_URL,
         "",
         "Overseas buyer wholesale inquiry:",
-        BASE + "/kbeauty/?ref=" + code
+        link
       ].join("\n");
     }
+
+    if (lang === "en") {
+      return [
+        "'Global Olive Young-style' B2B export platform OrderMate.",
+        "We already have around 500 overseas buyers ready to purchase.",
+        "",
+        "- Zero fixed costs / no interference with your domestic distribution",
+        "- Send us a short application and we will build your English and Korean brand pages free of charge.",
+        "",
+        "Live sample page:",
+        SAMPLE_URL_EN,
+        "",
+        "To apply, use the link below:",
+        link
+      ].join("\n");
+    }
+
     return [
-      "제가 새로 만든 '해외 전용 올리브영 모델' B2B 직수출 플랫폼 오더메이트입니다.",
+      "'해외 전용 올리브영 모델' B2B 직수출 플랫폼 오더메이트입니다.",
+      "해외 바이어(살 사람) 500여 곳이 이미 확보돼 있습니다.",
       "",
-      "해외 바이어(살 사람)는 500여 곳 확보해 뒀습니다.",
-      "아시는 한국 화장품 제조사·브랜드만 연결해 주세요.",
+      "- 고정비 0원 / 국내 유통 간섭 없음",
+      "- 간단 신청서만 주시면 영문·국문 전용 페이지는 다 무료로 만들어 올립니다.",
       "",
-      "- 번거로운 일 없음: 제조사가 간단 신청서만 주면 제품 사진·영문/국문 전용 페이지는 저희가 다 만들어 올립니다. (고정비 0원·국내 유통 간섭 없음)",
-      "- 간편 동의 포함: 해외 판매·이미지 사용 간편 동의가 신청서에 포함되어 있어 제조사는 신청서만 내면 됩니다.",
-      "- 실제 해외 오더가 확정될 때만 진행되고 입점비·월 관리비는 없습니다.",
-      "",
-      "실제 올라간 샘플 페이지입니다.",
+      "실제 올라간 샘플 페이지:",
       SAMPLE_URL,
       "",
-      "제조사 전달용 입점 신청 링크:",
-      BASE + "/kbeauty/?ref=" + code
+      "추가로 신청은 아래 링크에서 하시면 됩니다.",
+      link
     ].join("\n");
   }
 
@@ -204,7 +226,7 @@
   var dashLinkEl = document.getElementById("rfDashLink");
   var previewEl = document.getElementById("rfPreview");
   var copyLinkBtn = document.getElementById("rfCopyLinkBtn");
-  var copyShareBtn = document.getElementById("rfCopyShareBtn");
+  var copyMsgBtn = document.getElementById("rfCopyMsgBtn");
   var copyDashBtn = document.getElementById("rfCopyDashBtn");
   var copyStatusEl = document.getElementById("rfCopyStatus");
   var recentWrap = document.getElementById("rfRecentWrap");
@@ -255,13 +277,13 @@
     codeEl.textContent = code || (issuer.type === "b" ? "b_—" : T().emptyCode);
     if (linkEl) linkEl.value = code ? BASE + "/kbeauty/?ref=" + code : "";
     if (dashLinkEl) dashLinkEl.value = code ? BASE + "/referral/?code=" + code : "";
-    if (previewEl) previewEl.textContent = code ? buildShare(code) : T().previewEmpty;
+    if (previewEl) previewEl.textContent = code ? buildGuideMessage(code) : T().previewEmpty;
 
-    [copyLinkBtn, copyShareBtn, copyDashBtn].forEach(function (btn) {
+    [copyMsgBtn, copyLinkBtn, copyDashBtn].forEach(function (btn) {
       if (btn) btn.disabled = !code;
     });
+    if (copyMsgBtn) copyMsgBtn.textContent = copyMsgBtn.getAttribute("data-" + lang) || copyMsgBtn.textContent;
     if (copyLinkBtn) copyLinkBtn.textContent = copyLinkBtn.getAttribute("data-" + lang) || copyLinkBtn.textContent;
-    if (copyShareBtn) copyShareBtn.textContent = copyShareBtn.getAttribute("data-" + lang) || copyShareBtn.textContent;
 
     renderRecent();
   }
@@ -385,10 +407,10 @@
       copyWithFeedback(BASE + "/kbeauty/?ref=" + issuer.code, copyLinkBtn, "copyLinkDone");
     });
   }
-  if (copyShareBtn) {
-    copyShareBtn.addEventListener("click", function () {
+  if (copyMsgBtn) {
+    copyMsgBtn.addEventListener("click", function () {
       if (!issuer.code) return;
-      copyWithFeedback(buildShare(issuer.code), copyShareBtn, "copyShareDone");
+      copyWithFeedback(buildGuideMessage(issuer.code), copyMsgBtn, "copyMsgDone");
     });
   }
   if (copyDashBtn) {
@@ -663,6 +685,12 @@
       dash.text = "";
       if (searchEl) searchEl.value = c;
       setBanner();
+      // ?code=s_xxx 로 들어온 파트너는 발급기도 같은 코드로 채워 안내 멘트를 바로 복사할 수 있게 한다
+      if (rawInput) {
+        setType(codePrefix(c) === "b_" ? "b" : "s", true);
+        rawInput.value = c.slice(2);
+        renderIssuer();
+      }
       // partner-specific views are not indexed
       var meta = document.createElement("meta");
       meta.name = "robots";

@@ -22,9 +22,9 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
 | `assets/img/og-ordermate.png` | Open Graph 대표 이미지 (1200x630) |
 | `assets/img/favicon.svg`, `apple-touch-icon.png` | 파비콘 |
 | `partner/index.html` | OrderMate Partner — 해외 현지 커뮤니티 운영자·셀러·리셀러 대상 K-뷰티·K-푸드 현지 지역 총판·공동구매 리더 프로그램 페이지 (신청 폼 포함)
-| `referral/index.html` | 제조사 소개 파트너 레퍼럴 코드 발급기 + 실적 대시보드 — `?ref=s_코드` 링크·카톡 공유 문구 즉시 생성, `data/referrals.json` 기반 KPI·실적 표(``?code=s_코드`` 파트너 전용 보기), KO/EN 전환 |
+| `referral/index.html` | 제조사 소개 파트너 레퍼럴 코드 발급기 + 실적 대시보드 — `?ref=s_코드` 링크·`안내 멘트+링크 복사`(본인 코드가 박힌 카톡용 안내 멘트 통째로 복사, 미리보기 박스, KO/EN) 즉시 생성, `data/referrals.json` 기반 KPI·실적 표(``?code=s_코드`` 파트너 전용 보기 — 발급기도 같은 코드로 자동 채움), KO/EN 전환 |
 | `assets/css/referral.css` | 레퍼럴 페이지 스타일 (주간 에디토리얼 token 공유) |
-| `assets/js/referral.js` | 레퍼럴 코드 정규화·링크/공유 문구 생성·복사, 대시보드 렌더링·필터, KO/EN 전환 |
+| `assets/js/referral.js` | 레퍼럴 코드 정규화·링크/안내 멘트(`buildGuideMessage`) 생성·복사, 대시보드 렌더링·필터, KO/EN 전환 |
 | `data/referrals.json` | 레퍼럴 실적 정적 현황 데이터(대표 관리용, 초기 0건·개인 연락처 비노출, 필드 설명 `_howto`) |
 | `assets/css/partner.css` | 파트너 페이지 스타일 (주간 에디토리얼 token 공유) |
 | `assets/css/network.css` | `#global-network` 글로벌 바이어·총판 네트워크 스타일 — 팩트 카드 4장(`.bnet-grid`) · 세계 지도 카드(`.gn-mapcard`, Leaflet 커스텀 핀·클러스터·팝업) · 하단 안내(`.bnet-foot`) |

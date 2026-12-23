@@ -6,6 +6,77 @@
   var root = document.documentElement;
   var lang = "ko";
 
+  /* ---------- referral code capture (?ref=s_코드) ---------- */
+  var REF_KEY_SESSION = "om_ref_code";
+  var REF_KEY_LOCAL = "om_ref_code_v1";
+  var REF_TTL_MS = 90 * 24 * 60 * 60 * 1000;
+  var referralCode = "";
+
+  function normalizeRef(raw) {
+    var s = String(raw == null ? "" : raw).toLowerCase().trim();
+    var prefix = "s_";
+    if (s.indexOf("s_") === 0) {
+      prefix = "s_";
+      s = s.slice(2);
+    } else if (s.indexOf("b_") === 0) {
+      prefix = "b_";
+      s = s.slice(2);
+    }
+    s = s.replace(/[^a-z0-9]/g, "").slice(0, 20);
+    if (s.length < 2) return "";
+    return prefix + s;
+  }
+
+  function readStoredRef() {
+    var stores = [];
+    try { stores.push(window.sessionStorage.getItem(REF_KEY_SESSION)); } catch (e) {}
+    try { stores.push(window.localStorage.getItem(REF_KEY_LOCAL)); } catch (e) {}
+    for (var i = 0; i < stores.length; i++) {
+      var raw = stores[i];
+      if (!raw) continue;
+      try {
+        var obj = JSON.parse(raw);
+        if (obj && obj.code && obj.at && (Date.now() - obj.at) < REF_TTL_MS) {
+          var stored = normalizeRef(obj.code);
+          if (stored && stored === obj.code) return stored;
+        }
+      } catch (e) {}
+    }
+    return "";
+  }
+
+  function captureReferral() {
+    var code = "";
+    try {
+      var q = new URLSearchParams(window.location.search).get("ref");
+      if (q) {
+        code = normalizeRef(q);
+        if (code) {
+          var payload = JSON.stringify({ code: code, at: Date.now() });
+          try { window.sessionStorage.setItem(REF_KEY_SESSION, payload); } catch (e) {}
+          try { window.localStorage.setItem(REF_KEY_LOCAL, payload); } catch (e) {}
+        }
+      }
+    } catch (e) {}
+    if (!code) code = readStoredRef();
+    return code;
+  }
+
+  function applyReferralFields() {
+    var badges = document.querySelectorAll("[data-ref-badge]");
+    Array.prototype.forEach.call(badges, function (box) {
+      box.hidden = !referralCode;
+    });
+    var codes = document.querySelectorAll("[data-ref-code]");
+    Array.prototype.forEach.call(codes, function (el) {
+      el.textContent = referralCode;
+    });
+    var inputs = document.querySelectorAll('input[name="referral_code"]');
+    Array.prototype.forEach.call(inputs, function (el) {
+      el.value = referralCode || "";
+    });
+  }
+
   var COUNT_LABEL = {
     ko: {
       all: "전체", skincare: "스킨케어", mask: "마스크·토너패드", sun: "선케어",
@@ -358,6 +429,7 @@
         if (success) success.hidden = true;
         form.hidden = false;
         form.reset();
+        applyReferralFields();
         if (status) {
           status.textContent = "";
           status.classList.remove("is-error");
@@ -388,8 +460,14 @@
   });
 
   /* ---------- init ---------- */
+  referralCode = captureReferral();
+  applyReferralFields();
   applyLang(initialLang(), false);
   if (filterTabs.length) applyFilter("all");
+  // 제조사 소개 파트너(s_) 링크로 들어오면 입점 신청서(브랜드·제조사) 탭을 먼저 엽니다.
+  if (referralCode.indexOf("s_") === 0 && !window.location.hash) {
+    activateFormTab("brand", false);
+  }
   applyHash();
 
   // site.js sets the menu button label in Korean; refresh it in the active language

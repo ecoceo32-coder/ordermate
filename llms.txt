@@ -135,12 +135,20 @@
 - 신청 폼: https://ordermate.io.kr/partner/#apply (성명, 이메일, 거주 국가·도시, 소속, 활동 채널, 희망 유형, 관심 품목, 한 줄 소개)
 - 글로벌 바이어·총판 네트워크(#global-network, https://ordermate.io.kr/#global-network · https://ordermate.io.kr/kbeauty/#global-network): 공개 출처로 직접 구축한 글로벌 바이어·총판 DB 452곳+ (2026.12.20 기준). 4대 품목 해외 총판·대리점 113곳(K-뷰티 29·K-패션 25·K-푸드 30·산업기계 29), K-뷰티 급성장 6개국 도매·총판 54곳(폴란드·UAE·프랑스·영국·네덜란드·미국), 「2027 K-뷰티 & 윈터 웰니스 페스티벌」 13개국 바이어 99곳. 팩트 카드 아래 세계 지도에 보유 DB가 있는 27개국·506곳을 국가별 실제 건수(원 크기 비례, 급성장 6개국 오렌지)로 표시하며, 국가 원을 클릭하면 국가명·국기·보유 건수·대표 품목이 표시됩니다(개인정보·연락처 비노출, /kbeauty/ 영문 전환 연동).
 
+## 제조사 소개 파트너 레퍼럴 코드·실적 대시보드 (https://ordermate.io.kr/referral/)
+- 한국 K-뷰티 제조사·브랜드를 소개해 주는 파트너용 레퍼럴 코드 발급기(?ref=s_코드)와 실적 대시보드입니다. 한국어 기본 / English 전환(?lang=en).
+- 코드 발급기: 영문 이니셜·영문 코드 입력 시 s_{영문소문자·숫자} 자동 정규화(예: kdh → s_kdh, gm1 → s_gm1), 입점 신청 링크 https://ordermate.io.kr/kbeauty/?ref=s_코드, 실제 샘플 보기 링크 https://ordermate.io.kr/everytoktok/?lang=ko, 카톡 공유 문구 복사(간편 동의가 신청서에 포함된 안내 포함). 참고 트랙으로 바이어 추천(b_) 코드가 있습니다.
+- 신청서 자동 추적: https://ordermate.io.kr/kbeauty/?ref=s_코드 링크로 들어온 입점 신청서에는 '추천인 코드'가 자동 포함되어 접수 메일·관리 시트에 기록됩니다(코드가 없으면 빈 값). 같은 브라우저에서 최대 90일간 유지.
+- 실적 대시보드(#dashboard): data/referrals.json 정적 현황을 표시. KPI 4개(등록 파트너 수·추천 접수 제조사·입점 완료·예상 로열티 1~2% 기준), 추천 코드/제조사명 검색·상태 필터(접수/검토/입점 완료), ?code=s_코드 접속 시 해당 파트너 실적만 필터링. 개인 연락처·이메일·전화번호는 표시하지 않으며, 초기 등록 실적은 0건(등록된 실적 0건 — 첫 추천 접수 시 자동 집계됩니다).
+- 로열티: 제조사 소개 파트너 확정 해외 매출의 1~2%(입금 확정 후 정산 기준). 최종 요율·정산 조건은 파트너별 서면 안내.
+
 ## 주요 페이지
 - 홈: https://ordermate.io.kr/
 - 세이지랩 (Sage Lab) by 오더메이트 — K-Beauty B2B 도매 마켓플레이스: https://ordermate.io.kr/kbeauty/ (English: https://ordermate.io.kr/kbeauty/?lang=en)
 - 에브리톡톡 × 아토리셋 브랜드 스토어프론트: https://ordermate.io.kr/everytoktok/ (한국어: https://ordermate.io.kr/everytoktok/?lang=ko)
 - 디얼유코스메틱(투포라·루미네라·힐리스 엑소우라) 브랜드 스토어프론트: https://ordermate.io.kr/dearyoucosmetic/ (한국어: https://ordermate.io.kr/dearyoucosmetic/?lang=ko)
 - 파트너 프로그램(해외 현지 커뮤니티 지역 총판·공동구매 리더): https://ordermate.io.kr/partner/
+- 제조사 소개 파트너 레퍼럴 코드·실적 대시보드: https://ordermate.io.kr/referral/ (English: https://ordermate.io.kr/referral/?lang=en)
 - 글로벌 바이어·총판 네트워크: https://ordermate.io.kr/#global-network (K-Beauty: https://ordermate.io.kr/kbeauty/#global-network)
 - 수출 인사이트(블로그): https://ordermate.io.kr/blog/
 - 지원 대상: https://ordermate.io.kr/#targets

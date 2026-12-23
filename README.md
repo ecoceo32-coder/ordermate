@@ -22,6 +22,10 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
 | `assets/img/og-ordermate.png` | Open Graph 대표 이미지 (1200x630) |
 | `assets/img/favicon.svg`, `apple-touch-icon.png` | 파비콘 |
 | `partner/index.html` | OrderMate Partner — 해외 현지 커뮤니티 운영자·셀러·리셀러 대상 K-뷰티·K-푸드 현지 지역 총판·공동구매 리더 프로그램 페이지 (신청 폼 포함)
+| `referral/index.html` | 제조사 소개 파트너 레퍼럴 코드 발급기 + 실적 대시보드 — `?ref=s_코드` 링크·카톡 공유 문구 즉시 생성, `data/referrals.json` 기반 KPI·실적 표(``?code=s_코드`` 파트너 전용 보기), KO/EN 전환 |
+| `assets/css/referral.css` | 레퍼럴 페이지 스타일 (주간 에디토리얼 token 공유) |
+| `assets/js/referral.js` | 레퍼럴 코드 정규화·링크/공유 문구 생성·복사, 대시보드 렌더링·필터, KO/EN 전환 |
+| `data/referrals.json` | 레퍼럴 실적 정적 현황 데이터(대표 관리용, 초기 0건·개인 연락처 비노출, 필드 설명 `_howto`) |
 | `assets/css/partner.css` | 파트너 페이지 스타일 (주간 에디토리얼 token 공유) |
 | `assets/css/network.css` | `#global-network` 글로벌 바이어·총판 네트워크 스타일 — 팩트 카드 4장(`.bnet-grid`) · 세계 지도 카드(`.gn-mapcard`, Leaflet 커스텀 핀·클러스터·팝업) · 하단 안내(`.bnet-foot`) |
 | `assets/js/network-map.js` | `#global-network` 세계 지도 스크립트 — `assets/data/global-network.json`의 국가별 보유 DB 건수로 원형 마커(크기∝√건수, 급성장 6개국 오렌지 · 그 외 네이비), 겹치는 원은 클러스터(클릭 시 확대), 국가 클릭 시 팝업(국기·건수·대표 품목), `/kbeauty/` KO/EN 전환 연동 |
@@ -57,6 +61,7 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
 - `everytoktok/index.html` RFQ 폼: `site: ordermate`, `form: 에브리톡톡 브랜드 도매 문의 (RFQ)` (회사명·담당자명·업무 이메일·국가·채널·관심 SKU·수량·희망 단가·상세·동의). 동일 웹앱·시트로 전송됩니다.
 - `dearyoucosmetic/index.html` RFQ 폼: `site: ordermate`, `form: 디얼유코스메틱 브랜드 도매 문의 (RFQ)` (회사명·담당자명·업무 이메일·국가·채널·관심 SKU·수량·희망 단가·상세·동의). 동일 웹앱·시트로 전송됩니다.
 - `kbeauty/index.html` 국내 브랜드·제조사 입점 신청 폼: 공식 홈페이지·제품 페이지(스토어프론트 미러링 기준 URL) · 희망 FOB 공급 할인율 · [필수] 해외 판매·이미지 사용 간편 동의(비독점·언제든 서면 중단 가능) 항목 포함. 제출 시 `미러링 동의: 예(YYYY-MM-DD)` · `희망 할인율` 필드가 함께 전송됩니다.
+- `kbeauty/index.html` 추천인 추적: URL `?ref=s_코드`(또는 `b_코드`)로 들어오면 브랜드·제조사 입점 신청 폼을 먼저 열고 `추천인 코드: s_코드` 배지·읽기 전용 값을 표시합니다. 제출 페이로드 `fields`에 `추천인 코드: s_코드`가 자동 포함됩니다(코드 없으면 빈 값 — 페이로드에서 생략). 같은 브라우저에서 최대 90일간 `localStorage`에 유지되며, `s_` 코드로 들어오면 입점 신청서 탭을 자동으로 엽니다.
 
 ### 확인 메일 (발신: 오더메이트 운영 관리자 계정)
 

@@ -287,6 +287,22 @@
         if (val != null) el.setAttribute("data-label", val);
       });
 
+      // brand form: record the simple overseas-sales / image-use consent as '예(YYYY-MM-DD)'
+      if (formId === "brandForm") {
+        var consentBox = document.getElementById("f-kb-b-consent");
+        var consentLog = document.getElementById("f-kb-b-consent-log");
+        if (consentBox && consentLog) {
+          if (consentBox.checked) {
+            var today = new Date();
+            var mm = String(today.getMonth() + 1).padStart(2, "0");
+            var dd = String(today.getDate()).padStart(2, "0");
+            consentLog.value = "예(" + today.getFullYear() + "-" + mm + "-" + dd + ")";
+          } else {
+            consentLog.value = "";
+          }
+        }
+      }
+
       submitting = true;
       var idleText = submitBtn ? submitBtn.textContent : "";
       if (submitBtn) {

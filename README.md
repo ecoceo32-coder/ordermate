@@ -33,6 +33,10 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
 | `assets/css/everytoktok.css` | 브랜드 스토어프론트 스타일 (kbeauty.css 공용 컴포넌트 재사용 + 제품 카드·스펙 표·브랜드 카드) |
 | `assets/js/everytoktok.js` | EN/KO 전환, 제품 이미지 갤러리, "Add this SKU to RFQ" 자동 선택, RFQ 폼 제출(intake.js 공용 전송) |
 | `assets/img/everytoktok/` | 에브리톡톡·아토리셋 공식 이미지(드림인 제공 가격표 첨부 + 공식몰 대표컷, 사용 동의 완료) webp/jpg 및 OG 이미지 |
+| `dearyoucosmetic/index.html` | 디얼유코스메틱((주)디얼유코스메틱 · 대표 김재원) 브랜드 스토어프론트 — 투포라(Tofóla)·루미네라(LUMINERA)·힐리스 엑소우라(HEALYS EXOURA) 5개 SKU(미스트 세트·리필, 보루시카 EX 메모리 크림, 이브닝 글로우 크림, 시카좀 앰플). EN 기본 / KO 전환(`?lang=ko`), RFQ 폼 포함. 단가는 Upon RFQ, MOQ·리드타임·카톤·CBM·유통기한은 Confirmed upon RFQ. 인증은 입점 신청서 기재 ISO 22716 · OTC |
+| `assets/css/dearyoucosmetic.css` | 디얼유코스메틱 스토어프론트 스타일 (everytoktok.css 공용 컴포넌트 재사용 + 브랜드 태그·제조사 카드·기술 카드) |
+| `assets/js/dearyoucosmetic.js` | EN/KO 전환, 제품 이미지 갤러리, "Add this SKU to RFQ" 자동 선택, RFQ 폼 제출(intake.js 공용 전송) |
+| `assets/img/dearyoucosmetic/` | 디얼유코스메틱 공식 홈페이지(dearyoucosmetic.com) 제품 이미지 webp/jpg 및 OG 이미지 |
 | `blog/index.html` | 수출 인사이트 목록 (시드 3편 카드, 카테고리 필터, 상단 CTA) |
 | `blog/2026-k-beauty-export-strategy/index.html` | 시드 1 — K-뷰티 수출 전략 (국가·품목 전략) |
 | `blog/2026-k-food-global-buyer-guide/index.html` | 시드 2 — K-푸드 바이어가 찾는 품목 5가지 (국가·품목 전략) |
@@ -51,6 +55,8 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
   신청자 확인 메일 본문에 대기번호·심사 절차·준비 팁을 담아 발송합니다.
 - `partner/index.html` 신청 폼: `site: ordermate`, `form: K-뷰티·K-푸드 현지 마이크로 총판·공구 리더 신청` (성명·이메일·거주 국가·도시·소속·활동 채널·희망 유형·관심 품목·한 줄 소개·동의). 동일 웹앱·시트에 적재되며 접수 알림 메일 제목은 `[오더메이트] K-뷰티·K-푸드 현지 마이크로 총판·공구 리더 신청 접수 - 이름` 형식입니다.
 - `everytoktok/index.html` RFQ 폼: `site: ordermate`, `form: 에브리톡톡 브랜드 도매 문의 (RFQ)` (회사명·담당자명·업무 이메일·국가·채널·관심 SKU·수량·희망 단가·상세·동의). 동일 웹앱·시트로 전송됩니다.
+- `dearyoucosmetic/index.html` RFQ 폼: `site: ordermate`, `form: 디얼유코스메틱 브랜드 도매 문의 (RFQ)` (회사명·담당자명·업무 이메일·국가·채널·관심 SKU·수량·희망 단가·상세·동의). 동일 웹앱·시트로 전송됩니다.
+- `kbeauty/index.html` 국내 브랜드·제조사 입점 신청 폼: 공식 홈페이지·제품 페이지(스토어프론트 미러링 기준 URL) · 희망 FOB 공급 할인율 · [필수] 해외 판매·이미지 사용 간편 동의(비독점·언제든 서면 중단 가능) 항목 포함. 제출 시 `미러링 동의: 예(YYYY-MM-DD)` · `희망 할인율` 필드가 함께 전송됩니다.
 
 ### 확인 메일 (발신: 오더메이트 운영 관리자 계정)
 

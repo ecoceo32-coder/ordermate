@@ -1471,3 +1471,55 @@
     padding: 22px 20px 22px;
   }
 }
+
+/* ---------- brand form: simple overseas-sales / image-use consent (2026-12-23) ---------- */
+.kb-consent-box {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text);
+}
+.kb-consent-box summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  list-style: none;
+}
+.kb-consent-box summary::-webkit-details-marker { display: none; }
+.kb-consent-box summary::after {
+  content: "+";
+  float: right;
+  font-weight: 800;
+  color: var(--muted);
+}
+.kb-consent-box[open] summary::after { content: "−"; }
+.kb-consent-box ol {
+  margin-top: 10px;
+  padding-left: 18px;
+  display: grid;
+  gap: 7px;
+  list-style: decimal;
+}
+.kb-consent-box li {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text);
+}
+.kb-consent-box li strong { color: var(--ink); }
+.kb-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  opacity: 0;
+  pointer-events: none;
+}

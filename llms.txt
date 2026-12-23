@@ -106,6 +106,7 @@
 - 샘플 정책: 유료 샘플(국제 특송비 선결제). 첫 본 오더($3,000 이상) 진행 시 샘플 비용 100% 차감(Credit-Back). 무료 샘플은 제공하지 않습니다.
 - 시장 데이터: 2025년 K-뷰티 수출 $114.3억(+12.3%, 식약처), 2026년 상반기 $70.0억(+27.3%), 미국 1위 $14.5억(+41.5%); 고성장 시장 폴란드 +111.7%·프랑스 +73.6%·UAE +69.7%·영국 +54.7%·네덜란드 +42.8%
 - 신청: 해외 바이어 도매 문의 폼(#buyer-form) · 국내 브랜드·제조사 입점 신청 폼(#brand-form)
+- 국내 브랜드·제조사 입점 신청서(#brand-form) 간편 동의 항목: 공식 홈페이지·제품 페이지(스토어프론트 미러링 기준 URL) · 희망 FOB 공급 할인율(%)·MOQ · [필수] 해외 판매·이미지 사용 간편 동의(비독점 · 언제든 서면 중단 가능 — ① 이미지·콘텐츠 사용 허락 ② 희망 할인율 기준 FOB Korea / EXW 공급 ③ 권리·재고 확인). 접수 시 `미러링 동의: 예(YYYY-MM-DD)`와 `희망 할인율`이 함께 기록됩니다.
 
 ## EVERYTOKTOK × ATORESET — 오더메이트 브랜드 스토어프론트 (https://ordermate.io.kr/everytoktok/)
 - (주)드림인(Dreamin Co., Ltd.)의 데일리 두피·피부 케어 브랜드 에브리톡톡(EVERYTOKTOK) 헤어토닉 120ml·200ml, 아토리셋(ATORESET) 스킨워시 60g의 해외 B2B 전용 스토어프론트입니다. 공식 이미지·상품 정보 활용 동의 완료. 기본 English / 한국어 전환(?lang=ko).
@@ -115,6 +116,13 @@
 - 유통기한: 제조일로부터 36개월. 사용기한(Best before / Expiry) — EVERYTOKTOK Hair Tonic 120 ml·200 ml 2029-09-20까지, ATORESET Skin Wash 60 g 2028-01-14까지.
 - 수출 인증서·관련 서류(Export certificates & documentation): RFQ 시 제공 가능 — 목적지 시장 기준으로 견적 요청 시 확인해 안내합니다. 수출 인증 요건은 제품·목적지 국가에 따라 달라집니다(예: EU CPNP, US MoCRA).
 - 문의: https://ordermate.io.kr/everytoktok/#inquiry (RFQ 폼) · info@ordermate.io.kr.
+
+## DEARYOU COSMETIC — 오더메이트 브랜드 스토어프론트 (https://ordermate.io.kr/dearyoucosmetic/)
+- (주)디얼유코스메틱(DearYouCosmetic Inc., 충남 천안, 설립 2015.11 · 2019 상호 변경 · 2023 법인 전환, R&D·ODM·OEM·OBM)의 엑소좀 스킨케어 브랜드 투포라(Tofóla)·루미네라(LUMINERA)·힐리스 엑소우라(HEALYS EXOURA)의 해외 B2B 전용 스토어프론트입니다. 기본 English / 한국어 전환(?lang=ko).
+- 공급 조건: 단가·국내 소비자가는 공개하지 않고 RFQ(견적 요청) 후 정식 견적서(FOB Korea / EXW)로 안내합니다(Price: Upon RFQ). MOQ·리드타임·카톤 입수·CBM·유통기한은 Confirmed upon RFQ. 입점 신청서 기재 인증: ISO 22716 · OTC(인증서·적용 범위는 RFQ 시 확인).
+- SKU 5종: Tofóla Hyl Cica Cooling Airy Mist Set(50ml 세트 · 2중 기능성 · 30~50nm 초미세 분사 · 다이램프 구조) · Tofóla Hyl Cica Cooling Airy Mist Refill(50ml) · LUMINERA VoluCica EX Memory Cream(50ml · CICASOME 병풀 엑소좀 · 보르피린) · HEALYS EXOURA Evening Glow Cream(50ml · 담수 해면 유래 스피큘 순도 99% · 히알루론산 · 시카좀) · HEALYS EXOURA CicaZome Ampoule(1제 동결건조 시카좀 파우더 200mg + 2제 리제너레이티브 부스터 10ml).
+- 기술: DDS · 엑소좀 전달체 · 극저온 동결건조(−80°C 3일) · SF-TDDS(뱀 이빨 모사 경피 전달 구조).
+- 문의: https://ordermate.io.kr/dearyoucosmetic/#inquiry (RFQ 폼) · info@ordermate.io.kr.
 
 ## OrderMate Partner — 해외 현지 커뮤니티 지역 총판·공동구매 리더 (https://ordermate.io.kr/partner/)
 - 올리브영 오프라인 매장이 없는 120여 개국의 현지 커뮤니티 운영자·셀러·리셀러 대상, 한국 본사 직공급 무재고 지역 총판·공동구매 리더 프로그램 페이지입니다.
@@ -131,6 +139,7 @@
 - 홈: https://ordermate.io.kr/
 - 세이지랩 (Sage Lab) by 오더메이트 — K-Beauty B2B 도매 마켓플레이스: https://ordermate.io.kr/kbeauty/ (English: https://ordermate.io.kr/kbeauty/?lang=en)
 - 에브리톡톡 × 아토리셋 브랜드 스토어프론트: https://ordermate.io.kr/everytoktok/ (한국어: https://ordermate.io.kr/everytoktok/?lang=ko)
+- 디얼유코스메틱(투포라·루미네라·힐리스 엑소우라) 브랜드 스토어프론트: https://ordermate.io.kr/dearyoucosmetic/ (한국어: https://ordermate.io.kr/dearyoucosmetic/?lang=ko)
 - 파트너 프로그램(해외 현지 커뮤니티 지역 총판·공동구매 리더): https://ordermate.io.kr/partner/
 - 글로벌 바이어·총판 네트워크: https://ordermate.io.kr/#global-network (K-Beauty: https://ordermate.io.kr/kbeauty/#global-network)
 - 수출 인사이트(블로그): https://ordermate.io.kr/blog/

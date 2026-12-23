@@ -112,7 +112,9 @@
 - 공급 조건: MOQ 500개 이상(협의 가능) · 결제 후 7일 출고 · FOB Korea · 수출 제외 국가 없음. 단가·한국 소비자가는 공개하지 않고 RFQ(견적 요청) 후 정식 FOB Korea 견적서로 안내합니다(세이지랩과 동일 정책).
 - SKU 3종: EVERYTOKTOK Hair Tonic 120 ml(83개/카톤 · 527×275×275mm · 0.03985 CBM · 17 kg/카톤), EVERYTOKTOK Hair Tonic 200 ml(37개/박스 · 570×300×172mm · 0.02941 CBM · 12 kg), ATORESET Skin Wash 60 g(50개/카톤 · 570×300×172mm · 0.02941 CBM · 6 kg).
 - 효능: 헤어토닉 — 탈모 증상 완화 기능성 화장품·피지·비듬 케어·임상시험 완료·구리펩타이드-1(제품 표기). 아토리셋 스킨워시 — 피부 장벽 강화·가려움 완화·트러블 진정(제조사 제공 인체 적용 임상시험: 피부 장벽 기능 +14.32% · 피부 가려움 +50.58%).
-- 문의: https://ordermate.io.kr/everytoktok/#inquiry (RFQ 폼) · info@ordermate.io.kr. 제조사 확인 남은 항목: 유통기한, 해외 수출 인증(CPNP·FDA 등).
+- 유통기한: 제조일로부터 36개월. 사용기한(Best before / Expiry) — EVERYTOKTOK Hair Tonic 120 ml·200 ml 2029-09-20까지, ATORESET Skin Wash 60 g 2028-01-14까지.
+- 수출 인증서·관련 서류(Export certificates & documentation): RFQ 시 제공 가능 — 목적지 시장 기준으로 견적 요청 시 확인해 안내합니다. 수출 인증 요건은 제품·목적지 국가에 따라 달라집니다(예: EU CPNP, US MoCRA).
+- 문의: https://ordermate.io.kr/everytoktok/#inquiry (RFQ 폼) · info@ordermate.io.kr.
 
 ## OrderMate Partner — 해외 현지 커뮤니티 지역 총판·공동구매 리더 (https://ordermate.io.kr/partner/)
 - 올리브영 오프라인 매장이 없는 120여 개국의 현지 커뮤니티 운영자·셀러·리셀러 대상, 한국 본사 직공급 무재고 지역 총판·공동구매 리더 프로그램 페이지입니다.

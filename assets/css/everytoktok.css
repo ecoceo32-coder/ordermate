@@ -333,6 +333,45 @@
   color: var(--muted);
   white-space: normal;
 }
+.et-shelflife {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+.et-shelflife__item {
+  padding: 16px 16px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  min-width: 0;
+}
+.et-shelflife__k {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.et-shelflife__v {
+  margin-top: 5px;
+  font-size: clamp(17px, 1.6vw, 21px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.et-shelflife__v--sm {
+  font-size: clamp(15px, 1.4vw, 18px);
+}
+.et-shelflife__d {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
 .et-table-legend {
   display: flex;
   flex-wrap: wrap;
@@ -352,9 +391,9 @@
   color: var(--text-2);
 }
 
-/* ---------- trade terms (4 cards) ---------- */
+/* ---------- trade terms (6 cards) ---------- */
 .et-terms .kb-terms__grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .et-terms .kb-term__v {
   font-size: clamp(18px, 1.7vw, 22px);
@@ -527,6 +566,9 @@
   .et-glance__item:nth-child(odd) {
     border-left: 0;
   }
+  .et-shelflife {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .et-terms .kb-terms__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -571,6 +613,9 @@
   }
   .et-stats {
     grid-template-columns: 1fr 1fr;
+  }
+  .et-shelflife {
+    grid-template-columns: 1fr;
   }
   .et-card__body {
     padding: 20px 18px 22px;

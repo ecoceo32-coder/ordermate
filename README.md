@@ -29,7 +29,7 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
 | `assets/img/flags/*.png` | 팝업용 국가 국기 이미지 27개국 (flagcdn w80, 이모지 0건) |
 | `assets/vendor/leaflet/` | Leaflet 1.9.4 자체 호스팅 (지도 타일은 Esri World Light Gray Canvas — 키 없음) |
 | `assets/js/partner.js` | 파트너 신청 폼 제출·성공 화면 (공용 Apps Script `homepage-intake` 전송) |
-| `everytoktok/index.html` | 에브리톡톡 × 아토리셋 브랜드 스토어프론트 — (주)드림인 공식 이미지·수출 조건(SKU 3종·카톤 스펙·MOQ 500개·결제 후 7일·FOB Korea·수출 제외 국가 없음) 기반 해외 B2B 페이지. EN 기본 / KO 전환(`?lang=ko`), RFQ 폼 포함. 단가·한국 소비자가 비공개(RFQ) |
+| `everytoktok/index.html` | 에브리톡톡 × 아토리셋 브랜드 스토어프론트 — (주)드림인 공식 이미지·수출 조건(SKU 3종·카톤 스펙·MOQ 500개·결제 후 7일·FOB Korea·수출 제외 국가 없음) 기반 해외 B2B 페이지. EN 기본 / KO 전환(`?lang=ko`), RFQ 폼 포함. 단가·한국 소비자가 비공개(RFQ). 유통기한: 제조일로부터 36개월 · 헤어토닉 120ml·200ml 2029-09-20까지 · 아토리셋 스킨워시 60g 2028-01-14까지 · 수출 인증서·관련 서류는 RFQ 시 안내 |
 | `assets/css/everytoktok.css` | 브랜드 스토어프론트 스타일 (kbeauty.css 공용 컴포넌트 재사용 + 제품 카드·스펙 표·브랜드 카드) |
 | `assets/js/everytoktok.js` | EN/KO 전환, 제품 이미지 갤러리, "Add this SKU to RFQ" 자동 선택, RFQ 폼 제출(intake.js 공용 전송) |
 | `assets/img/everytoktok/` | 에브리톡톡·아토리셋 공식 이미지(드림인 제공 가격표 첨부 + 공식몰 대표컷, 사용 동의 완료) webp/jpg 및 OG 이미지 |

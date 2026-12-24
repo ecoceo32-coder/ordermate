@@ -112,4 +112,4 @@ B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 
 - 포워딩: Forward Email 무료 플랜 — `info@ordermate.io.kr` → `ecoceo32@gmail.com` (catch-all)
   - 가비아 DNS: `MX @` 10 `mx1.forwardemail.net.`, `MX @` 20 `mx2.forwardemail.net.`, `TXT @` `forward-email=ecoceo32@gmail.com`, `TXT @` `v=spf1 a include:spf.forwardemail.net -all`
 - 푸터·개인정보처리방침·llms.txt 운영사 정보: 글로벌씨엔에스 (Global CNS) · 대표 정주필 · 사업자등록번호 211-08-02448 · 통신판매업신고 제 2012-서울서초-1425호 · 서울특별시 서초구 강남대로 365, 1709호 (06621) · info@ordermate.io.kr
-- 로고: `assets/img/ordermate-logo-light.png`(헤더), `assets/img/ordermate-logo-dark.png`(푸터), 1052×391
+- 로고(Global CNS 패밀리 CI `CNS | ORDER MATE`): `assets/img/cns_order_mate_light.png`(헤더·라이트 배경), `assets/img/cns_order_mate_dark.png`(푸터·다크 배경), 1195×322, 투명 PNG

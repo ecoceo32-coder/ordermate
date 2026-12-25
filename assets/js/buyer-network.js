@@ -3,8 +3,8 @@
    - Main page (#network) : KPI + interactive SVG world map + detail panel
                             + stacked grade comparison chart (full variant)
    - /factory/ page        : compact KPI + map + 7-country bar summary
-   - Data: consolidated direct-email buyer database (2026-12-25) — country-level
-     counts only (no company names, e-mails or phone numbers).
+   - Data: 7-country buyer network (2026-12-25) — country-level counts only
+     (no company names, contact details or phone numbers).
    - World silhouette: Natural Earth 1:110m land (public domain), projected to
      SVG once — no external CDN, no map tiles.
    - KO / EN: re-renders on document 'om:langchange' (dispatched by industrial.js).
@@ -26,7 +26,7 @@
         { ko: "절삭공구·툴링", en: "Cutting tools & tooling", n: 84 },
         { ko: "사출금형·핫러너", en: "Injection molds & hot runners", n: 70 }
       ],
-      dko: "7개국 중 규모가 가장 큰 시장입니다. 사출성형·플라스틱 기계 103곳, CNC 정밀가공 91곳, 절삭공구·툴링 84곳 등 산업 장비·소재 수요가 넓고, 사출금형·핫러너 직접 수요 70곳이 함께 들어 있습니다.",
+      dko: "7개국 중 규모가 가장 큰 시장입니다. 사출성형·플라스틱 기계 103곳, CNC 정밀가공 91곳, 절삭공구·툴링 84곳 등 산업 장비·소재 수요가 넓고, 사출금형·핫러너 실수요 70곳이 함께 들어 있습니다.",
       den: "The largest market among the seven. Broad industrial equipment and materials demand — plastics and injection machinery (103), CNC precision machining (91) and cutting tools and tooling (84) — alongside 70 direct mold and hot runner prospects."
     },
     {
@@ -47,7 +47,7 @@
         { ko: "산업유통·MRO", en: "Industrial distribution & MRO", n: 24 },
         { ko: "CNC 정밀가공", en: "CNC precision machining", n: 16 }
       ],
-      dko: "금형·핫러너·사출 65곳, 판금·금속가공 24곳, CNC 정밀가공 16곳 등 S·A급 실수요가 균형 있게 구성되어 있습니다. 산업유통·MRO·수입유통 24곳과 대형 3D프린팅·적층제조 6곳도 함께 확보했습니다.",
+      dko: "금형·핫러너·사출 65곳, 판금·금속가공 24곳, CNC 정밀가공 16곳 등 S·A급 실수요가 균형 있게 구성되어 있습니다. 산업유통·MRO·수입유통 24곳과 대형 3D프린팅·적층제조 6곳도 함께 포함되어 있습니다.",
       den: "A balanced S and A-grade base: 65 mold, hot runner and injection prospects, 24 sheet metal and metalworking shops and 16 CNC precision machining firms, plus 24 industrial distribution and MRO importers and 6 large-format 3D printing buyers."
     },
     {
@@ -66,8 +66,8 @@
         { ko: "사출금형·핫러너", en: "Injection molds & hot runners", n: 47 },
         { ko: "정밀가공·판금", en: "Precision machining & sheet metal", n: 35 }
       ],
-      dko: "직접 검증 82곳 모두 S·A급으로 구성되었습니다. 핫러너 금형·고정밀 플라스틱 부품을 포함한 사출금형·핫러너 47곳, 정밀가공·판금 35곳으로 금형·사출 실수요에 집중되어 있습니다.",
-      den: "All 82 directly verified buyers are S or A grade: 47 mold and hot runner firms — including hot runner molds and high-precision plastic parts — and 35 precision machining and sheet metal shops. Demand is concentrated in mold and injection work."
+      dko: "82곳 모두 S·A급으로 구성되었습니다. 핫러너 금형·고정밀 플라스틱 부품을 포함한 사출금형·핫러너 47곳, 정밀가공·판금 35곳으로 금형·사출 실수요에 집중되어 있습니다.",
+      den: "All 82 buyers are S or A grade: 47 mold and hot runner firms — including hot runner molds and high-precision plastic parts — and 35 precision machining and sheet metal shops. Demand is concentrated in mold and injection work."
     },
     {
       code: "PL", ko: "폴란드", en: "Poland", x: 560.6, y: 157.6, total: 80, s: 31, a: 37, b: 12,
@@ -86,10 +86,106 @@
         { ko: "사출금형·사출성형", en: "Injection molds & molding", n: 2 },
         { ko: "정밀가공·판금", en: "Precision machining & sheet metal", n: 2 }
       ],
-      dko: "일본은 직접 이메일 공개가 적어, 직접 검증 11곳과 별도로 공식 문의폼 경유 1,867곳을 확보했습니다. 문의폼 경유분은 직접 이메일 1,206곳 집계에 포함되지 않습니다.",
-      den: "Japanese firms rarely publish direct emails, so beyond the 11 directly verified emails we hold 1,867 companies reachable through official inquiry forms. The inquiry-form count is kept separate from the 1,206 direct-email total."
+      dko: "일본은 핵심 바이어 11곳과 별도로 공식 기업 채널로 연결 가능한 제조사 1,867곳을 관리합니다. 별도 집계분은 위 1,206곳에 포함되지 않습니다.",
+      den: "Beyond the 11 core buyers, we separately manage 1,867 Japanese manufacturers reachable through official corporate channels. That count is not included in the 1,206 total."
     }
   ];
+
+  /* ---------------- inline SVG mini flags (no emoji) ---------------- */
+  var FLAGS = {
+    ALL: '<svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#E8EEFB"/><circle cx="12" cy="8" r="5.1" fill="none" stroke="#1428A0" stroke-width="1.1"/><ellipse cx="12" cy="8" rx="2.2" ry="5.1" fill="none" stroke="#1428A0" stroke-width="0.85"/><path d="M6.9 8h10.2M8.2 5.1h7.6M8.2 10.9h7.6" stroke="#1428A0" stroke-width="0.8"/></svg>',
+    KR: '<svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#fff"/><g transform="rotate(-45 12 8)"><circle cx="12" cy="8" r="3.4" fill="#0047A0"/><path d="M12 4.6A3.4 3.4 0 0 1 12 11.4 1.7 1.7 0 0 1 12 8 1.7 1.7 0 0 0 12 4.6Z" fill="#CD2E3A"/></g><g stroke="#1b1b1b" stroke-width="0.75"><path d="M3.1 4.3l2.4-1.2M3.6 5.2l2.4-1.2M4.1 6.1l2.4-1.2"/><path d="M18.5 11.1l2.4-1.2M19 12l2.4-1.2M19.5 12.9l2.4-1.2"/><path d="M18.5 4.9l2.4 1.2M18 5.8l2.4 1.2M17.5 6.7l2.4 1.2"/><path d="M3.1 11.7l2.4 1.2M3.6 10.8l2.4 1.2M4.1 9.9l2.4 1.2"/></g></svg>',
+    IN: '<svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#fff"/><rect width="24" height="5.33" fill="#FF9933"/><rect y="10.67" width="24" height="5.33" fill="#138808"/><circle cx="12" cy="8" r="2.1" fill="#fff" stroke="#000080" stroke-width="0.55"/><path d="M12 5.9v4.2M9.9 8h4.2M10.5 6.5l3 3M13.5 6.5l-3 3M12 8l-1.9-1M12 8l1.9 1" stroke="#000080" stroke-width="0.32"/><circle cx="12" cy="8" r="0.45" fill="#000080"/></svg>',
+    TR: '<svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#E30A17"/><circle cx="10.4" cy="8" r="3.7" fill="#fff"/><circle cx="11.5" cy="8" r="2.95" fill="#E30A17"/><polygon points="17.40,8.00 16.37,8.34 16.36,9.43 15.72,8.55 14.69,8.88 15.32,8.00 14.69,7.12 15.72,7.45 16.36,6.57 16.37,7.66" fill="#fff"/></svg>',
+    US: '<svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#fff"/><g fill="#B22234"><rect y="0" width="24" height="1.23"/><rect y="2.46" width="24" height="1.23"/><rect y="4.92" width="24" height="1.23"/><rect y="7.38" width="24" height="1.23"/><rect y="9.85" width="24" height="1.23"/><rect y="12.31" width="24" height="1.23"/><rect y="14.77" width="24" height="1.23"/></g><rect width="10.2" height="8.62" fill="#3C3B6E"/><g fill="#fff"><circle cx="1.5" cy="1.5" r="0.42"/><circle cx="3.5" cy="1.5" r="0.42"/><circle cx="5.5" cy="1.5" r="0.42"/><circle cx="7.5" cy="1.5" r="0.42"/><circle cx="2.5" cy="3.1" r="0.42"/><circle cx="4.5" cy="3.1" r="0.42"/><circle cx="6.5" cy="3.1" r="0.42"/><circle cx="8.5" cy="3.1" r="0.42"/><circle cx="1.5" cy="4.7" r="0.42"/><circle cx="3.5" cy="4.7" r="0.42"/><circle cx="5.5" cy="4.7" r="0.42"/><circle cx="7.5" cy="4.7" r="0.42"/><circle cx="2.5" cy="6.3" r="0.42"/><circle cx="4.5" cy="6.3" r="0.42"/><circle cx="6.5" cy="6.3" r="0.42"/><circle cx="8.5" cy="6.3" r="0.42"/></g></svg>',
+    MX: '<svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#fff"/><rect width="8" height="16" fill="#006847"/><rect x="16" width="8" height="16" fill="#CE1126"/><path d="M12 5.7c-1.5.3-2.3 1.3-2.3 2.5 0 1.4 1 2.4 2.3 2.4s2.3-1 2.3-2.4c0-1.2-.8-2.2-2.3-2.5z" fill="#7A5A1E"/><path d="M10.5 9.2c.6-.4 1.2-.5 1.9-.2l-.2.7-1.9.2z" fill="#3E7A33"/></svg>',
+    VN: '<svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#DA251D"/><polygon points="12.00,4.50 12.79,6.91 15.33,6.92 13.28,8.42 14.06,10.83 12.00,9.35 9.94,10.83 10.72,8.42 8.67,6.92 11.21,6.91" fill="#FFFF00"/></svg>',
+    PL: '<svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="8" fill="#fff"/><rect y="8" width="24" height="8" fill="#DC143C"/></svg>',
+    JP: '<svg viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="4.2" fill="#BC002D"/></svg>'
+  };
+
+  function flagHtml(code) {
+    return '<span class="bn-flag" aria-hidden="true">' + (FLAGS[code] || FLAGS.ALL) + "</span>";
+  }
+
+  /* ---------------- Buyer profile: type (manufacturer / importer-distributor) & industry mix ---------------- */
+  var PROFILE = {
+    IN: { mfg: 418, dist: 140, distKo: "수입유통", distEn: "Importers & distributors", inds: [
+      { ko: "플라스틱 기계·부품", en: "Plastics machinery & parts", n: 113, subKo: "기계 103 · 부품 10", subEn: "Machinery 103 · Parts 10" },
+      { ko: "정밀가공(CNC)", en: "Precision machining (CNC)", n: 91 },
+      { ko: "절삭공구·툴링", en: "Cutting tools & tooling", n: 84 },
+      { ko: "금형·핫러너·사출성형", en: "Molds, hot runners & injection molding", n: 80, subKo: "금형·핫러너·사출 70 · 플라스틱성형 10", subEn: "Molds & injection 70 · Plastic molding 10" },
+      { ko: "판금·전기패널·프레스", en: "Sheet metal, panels & presses", n: 32, subKo: "전기패널 16 · 판금·프레스 16", subEn: "Electrical panels 16 · Sheet metal & presses 16" },
+      { ko: "포장·섬유·산업장비·대형3D 등", en: "Packaging, textiles, industrial equipment, large 3D & others", n: 158, rest: true }
+    ] },
+    TR: { mfg: 181, dist: 26, distKo: "수입유통", distEn: "Importers & distributors", inds: [
+      { ko: "금형·핫러너·사출", en: "Molds, hot runners & injection", n: 92 },
+      { ko: "정밀가공·판금", en: "Precision machining & sheet metal", n: 89 },
+      { ko: "산업용 장비·소재·대형3D", en: "Industrial equipment, materials & large 3D", n: 26 }
+    ] },
+    US: { mfg: 120, dist: 57, distKo: "수입유통", distEn: "Importers & distributors", inds: [
+      { ko: "금형·핫러너·사출", en: "Molds, hot runners & injection", n: 65 },
+      { ko: "판금·금속가공·스탬핑·인클로저", en: "Sheet metal, metalworking, stamping & enclosures", n: 39, subKo: "판금·금속 24 · 스탬핑 9 · 인클로저 6", subEn: "Sheet metal 24 · Stamping 9 · Enclosures 6" },
+      { ko: "산업유통·MRO·부품유통·소싱", en: "Industrial distribution, MRO, parts & sourcing", n: 37, subKo: "MRO 24 · 금속·부품 11 · 소싱 2", subEn: "MRO 24 · Metal & parts 11 · Sourcing 2" },
+      { ko: "정밀가공(CNC)", en: "Precision machining (CNC)", n: 16 },
+      { ko: "산업장비·자동화·로봇·대형3D·소재", en: "Industrial equipment, automation, robotics, large 3D & materials", n: 20 }
+    ] },
+    MX: { mfg: 23, dist: 68, distKo: "수입유통", distEn: "Importers & distributors", inds: [
+      { ko: "산업용 장비·소재·대형3D", en: "Industrial equipment, materials & large 3D", n: 66 },
+      { ko: "금형·핫러너·사출", en: "Molds, hot runners & injection", n: 13 },
+      { ko: "정밀가공·판금", en: "Precision machining & sheet metal", n: 12 }
+    ] },
+    VN: { mfg: 61, dist: 21, distKo: "수입유통", distEn: "Importers & distributors", inds: [
+      { ko: "판금·산업용 장비·소재·대형3D", en: "Sheet metal, industrial equipment, materials & large 3D", n: 35 },
+      { ko: "금형·핫러너", en: "Molds & hot runners", n: 30 },
+      { ko: "사출·정밀가공", en: "Injection & precision machining", n: 17 }
+    ] },
+    PL: { mfg: 52, dist: 28, distKo: "수입유통", distEn: "Importers & distributors", inds: [
+      { ko: "금형·핫러너·사출", en: "Molds, hot runners & injection", n: 40 },
+      { ko: "정밀가공·판금", en: "Precision machining & sheet metal", n: 28 },
+      { ko: "산업용 장비·소재·대형3D", en: "Industrial equipment, materials & large 3D", n: 12 }
+    ] },
+    JP: { mfg: 7, dist: 4, distKo: "전문상사", distEn: "Specialty trading firms", inds: [
+      { ko: "산업용 장비·소재·대형3D", en: "Industrial equipment, materials & large 3D", n: 7 },
+      { ko: "금형·핫러너·사출", en: "Molds, hot runners & injection", n: 2 },
+      { ko: "정밀가공·판금", en: "Precision machining & sheet metal", n: 2 }
+    ] }
+  };
+  var TOTAL_MFG = 862, TOTAL_DIST = 344;
+  var JP_EXTRA = { total: 1867, items: [
+    { ko: "금형·사출", en: "Molds & injection", n: 479 },
+    { ko: "정밀가공", en: "Precision machining", n: 627 },
+    { ko: "산업용 장비", en: "Industrial equipment", n: 761 }
+  ] };
+
+  var MATRIX_STR = {
+    ko: {
+      eyebrow: "BUYER MATRIX · 7 COUNTRIES",
+      title: "국가별 · 산업군별 바이어 구성",
+      sub: "어느 나라에 어떤 제조사·유통사가 몇 곳인지 한눈에 봅니다. 행을 선택하면 해당 국가의 상세가 열립니다.",
+      mfg: "실수요 제조사",
+      dist: "수입·전문상사",
+      colCountry: "국가", colTotal: "바이어", colType: "유형 구성", colInd: "산업군 구성",
+      allName: "전체 7개국",
+      axes: ["금형·핫러너·사출", "정밀가공·판금", "산업용 장비·소재·3D프린팅"],
+      extraTitle: "일본 별도 관리",
+      extraCount: "공식 기업 채널 1,867곳",
+      extraNote: "위 1,206곳 집계에 포함되지 않습니다."
+    },
+    en: {
+      eyebrow: "BUYER MATRIX · 7 COUNTRIES",
+      title: "Buyers by country, industry and type",
+      sub: "See at a glance which manufacturers and distributors are in each country. Select a row to open that country's detail.",
+      mfg: "End-user manufacturers",
+      dist: "Importers & trading firms",
+      colCountry: "Country", colTotal: "Buyers", colType: "Type mix", colInd: "Industry mix",
+      allName: "All 7 countries",
+      axes: ["Molds, hot runners & injection", "Precision machining & sheet metal", "Industrial equipment, materials & 3D printing"],
+      extraTitle: "Japan, tracked separately",
+      extraCount: "1,867 official corporate channels",
+      extraNote: "Not included in the 1,206 total above."
+    }
+  };
 
   var STR = {
     ko: {
@@ -97,8 +193,8 @@
       chipsAria: "국가 선택",
       all: "전체",
       allName: "전체 7개국",
-      allKicker: "7 COUNTRIES · DIRECT EMAIL VERIFIED",
-      countryKicker: "BUYER DATABASE · DIRECT EMAIL VERIFIED",
+      allKicker: "7 COUNTRIES · VERIFIED BUYER NETWORK",
+      countryKicker: "BUYER NETWORK · VERIFIED BUYERS",
       hubLabel: "KR · 서울 허브",
       unit: "곳",
       gradeShort: { S: "S급", A: "A급", B: "B급" },
@@ -108,10 +204,10 @@
         B: "산업용 장비·소재·3D프린팅"
       },
       focusLabel: "주력 품목",
-      directVerified: "직접 이메일 검증",
-      jpBadge: "공식 문의폼 1,867곳 별도",
-      jpNote: "<b>공식 문의폼 경유 1,867곳은 별도 집계</b> — 직접 이메일 1,206곳에 포함되지 않습니다. 공식 홈페이지의 문의폼 경로로 접촉합니다.",
-      allDesc: "공개 이메일을 형식·중복·반송·MX까지 검증한 7개국 1,206곳입니다. 등급은 산업군과 구매 창구 여부로 나눈 분류입니다. 국가 칩이나 지도 핀을 선택하면 국가별 구성과 주력 품목이 표시됩니다.",
+      directVerified: "검증된 해외 바이어",
+      jpBadge: "공식 기업 채널 1,867곳 별도",
+      jpNote: "<b>공식 기업 채널 1,867곳은 별도 관리</b> — 위 1,206곳 집계에 포함되지 않습니다. 각 기업의 공식 문의폼 경로로 접촉합니다.",
+      allDesc: "7개국 1,206곳 실수요 바이어 네트워크입니다. 등급은 산업군과 구매 창구 여부로 나눈 분류입니다. 국가 칩이나 지도 핀을 선택하면 국가별 구성과 주력 품목이 표시됩니다.",
       stackAria: function (s, a, b, total) {
         return "S급 " + fmt(s) + "곳 " + pct(s, total) + "%, A급 " + fmt(a) + "곳 " + pct(a, total) + "%, B급 " + fmt(b) + "곳 " + pct(b, total) + "%";
       }
@@ -121,8 +217,8 @@
       chipsAria: "Select a country",
       all: "All",
       allName: "All 7 countries",
-      allKicker: "7 COUNTRIES · DIRECT EMAIL VERIFIED",
-      countryKicker: "BUYER DATABASE · DIRECT EMAIL VERIFIED",
+      allKicker: "7 COUNTRIES · VERIFIED BUYER NETWORK",
+      countryKicker: "BUYER NETWORK · VERIFIED BUYERS",
       hubLabel: "KR · SEOUL HUB",
       unit: "buyers",
       gradeShort: { S: "S-grade", A: "A-grade", B: "B-grade" },
@@ -132,10 +228,10 @@
         B: "Industrial equipment, materials & 3D printing"
       },
       focusLabel: "Key sourcing items",
-      directVerified: "direct email verified",
-      jpBadge: "Inquiry forms 1,867 separate",
-      jpNote: "<b>1,867 companies reached via official inquiry forms are tracked separately</b> — not included in the 1,206 direct-email total. They are contacted through each company's official inquiry form.",
-      allDesc: "1,206 buyers across 7 countries whose publicly listed emails passed format, duplicate, bounce and MX verification. Grades reflect industry focus and whether the contact is a purchasing desk. Select a country chip or map pin to see its grade mix and key sourcing items.",
+      directVerified: "verified buyers",
+      jpBadge: "1,867 corporate channels, separate",
+      jpNote: "<b>1,867 companies reachable via official corporate channels are tracked separately</b> — not included in the 1,206 total above. They are contacted through each company's official inquiry form.",
+      allDesc: "A network of 1,206 buyers across 7 countries. Grades reflect industry focus and whether the contact is a purchasing desk. Select a country chip or map pin to see its grade mix and key sourcing items.",
       stackAria: function (s, a, b, total) {
         return "S-grade " + fmt(s) + " (" + pct(s, total) + "%), A-grade " + fmt(a) + " (" + pct(a, total) + "%), B-grade " + fmt(b) + " (" + pct(b, total) + "%)";
       }
@@ -191,7 +287,7 @@
     var count = isAll ? TOTAL : n.total;
     var on = st.selected === code;
     return '<button type="button" class="bn-chip' + (on ? " is-active" : "") + '" data-code="' + code + '" aria-pressed="' + (on ? "true" : "false") + '">' +
-      (isAll ? "" : '<span class="bn-chip__code">' + code + "</span>") +
+      flagHtml(isAll ? "ALL" : code) +
       '<span class="bn-chip__name">' + esc(name) + "</span>" +
       '<span class="bn-chip__n">' + fmt(count) + "</span></button>";
   }
@@ -311,7 +407,7 @@
     var html = '<div class="bn-detail__inner">';
 
     html += '<div class="bn-detail__head">' +
-      '<span class="bn-detail__code' + (n ? "" : " bn-detail__code--all") + '">' + (n ? n.code : "ALL") + "</span>" +
+      '<span class="bn-detail__code' + (n ? "" : " bn-detail__code--all") + '">' + flagHtml(n ? n.code : "ALL") + '<span class="bn-detail__code-t">' + (n ? n.code : "ALL") + "</span></span>" +
       '<div class="bn-detail__titles">' +
       '<p class="bn-detail__k">' + esc(n ? s.countryKicker : s.allKicker) + "</p>" +
       '<h3 class="bn-detail__name">' + esc(n ? nodeName(n, lang) : s.allName) +
@@ -323,6 +419,10 @@
 
     html += stackHtml(ss, aa, bb, total, s.stackAria(ss, aa, bb, total));
     html += '<ul class="bn-grade-rows">' + gradeRowsHtml(ss, aa, bb, total, lang) + "</ul>";
+
+    var pk = n ? PROFILE[n.code] : null;
+    html += detailTypeHtml(pk ? pk.mfg : TOTAL_MFG, pk ? pk.dist : TOTAL_DIST,
+      pk ? (lang === "en" ? pk.distEn : pk.distKo) : MATRIX_STR[lang].dist, total, lang);
 
     if (n) {
       html += '<p class="bn-detail__label">' + esc(s.focusLabel) + "</p>";
@@ -336,6 +436,77 @@
       html += '<p class="bn-note">' + s.jpNote + "</p>";
     }
     html += "</div>";
+    el.innerHTML = html;
+  }
+
+  /* ---------------- type mix bar (mfg vs importer/distributor) ---------------- */
+  function detailTypeHtml(mfg, dist, distLabel, total, lang) {
+    var m = MATRIX_STR[lang];
+    var html = '<div class="bn-typebar">' +
+      '<p class="bn-typebar__label">' + esc(m.colType) + "</p>" +
+      '<div class="bn-mat-bar"><i class="bn-mat-bar__m" style="width:' + pct(mfg, total) + '%"></i><i class="bn-mat-bar__d" style="width:' + pct(dist, total) + '%"></i></div>' +
+      '<ul class="bn-typebar__rows">' +
+      '<li><i class="bn-dot bn-dot--mfg"></i>' + esc(m.mfg) + "<b>" + fmt(mfg) + "</b><span>" + pct(mfg, total) + "%</span></li>" +
+      '<li><i class="bn-dot bn-dot--dist"></i>' + esc(distLabel) + "<b>" + fmt(dist) + "</b><span>" + pct(dist, total) + "%</span></li>" +
+      "</ul></div>";
+    return html;
+  }
+
+  /* ---------------- country × industry × type matrix ---------------- */
+  function indChip(ind, lang) {
+    var name = lang === "en" ? ind.en : ind.ko;
+    var sub = lang === "en" ? ind.subEn : ind.subKo;
+    return '<span class="bn-ind' + (ind.rest ? " bn-ind--rest" : "") + '"' + (sub ? ' title="' + esc(sub) + '"' : "") + ">" +
+      '<span class="bn-ind__n">' + esc(name) + "</span><b>" + fmt(ind.n) + "</b></span>";
+  }
+
+  function matrixRowHtml(code, lang) {
+    var m = MATRIX_STR[lang];
+    var isAll = code === "ALL";
+    var n = isAll ? null : nodeByCode(code);
+    var pk = isAll ? null : PROFILE[code];
+    var total = isAll ? TOTAL : n.total;
+    var mfg = isAll ? TOTAL_MFG : pk.mfg;
+    var dist = isAll ? TOTAL_DIST : pk.dist;
+    var distLabel = isAll ? m.dist : (lang === "en" ? pk.distEn : pk.distKo);
+    var name = isAll ? m.allName : (lang === "en" ? n.en : n.ko);
+    var html = '<button type="button" class="bn-matrix__row" data-code="' + code + '" aria-pressed="false">';
+    html += '<span class="bn-mat-country">' + flagHtml(code) +
+      '<span class="bn-mat-country__n">' + esc(name) +
+      (lang === "ko" && !isAll ? "<em>" + esc(n.en) + "</em>" : "") + "</span></span>";
+    html += '<span class="bn-mat-total">' + fmt(total) + "</span>";
+    html += '<span class="bn-mat-types"><span class="bn-mat-bar"><i class="bn-mat-bar__m" style="width:' + pct(mfg, total) + '%"></i><i class="bn-mat-bar__d" style="width:' + pct(dist, total) + '%"></i></span>' +
+      '<span class="bn-mat-cap"><span><i class="bn-dot bn-dot--mfg"></i>' + esc(m.mfg) + " <b>" + fmt(mfg) + "</b></span>" +
+      '<span><i class="bn-dot bn-dot--dist"></i>' + esc(distLabel) + " <b>" + fmt(dist) + "</b></span></span></span>";
+    html += '<span class="bn-mat-inds">';
+    if (isAll) {
+      m.axes.forEach(function (a) { html += '<span class="bn-ind bn-ind--axis">' + esc(a) + "</span>"; });
+    } else {
+      pk.inds.forEach(function (ind) { html += indChip(ind, lang); });
+    }
+    html += "</span></button>";
+    return html;
+  }
+
+  function renderMatrix(root, lang) {
+    var el = root.querySelector("[data-bn-matrix]");
+    if (!el) return;
+    var m = MATRIX_STR[lang];
+    var html = '<div class="bn-matrix__head">' +
+      '<div class="bn-matrix__heading">' +
+      '<p class="bn-matrix__eyebrow">' + esc(m.eyebrow) + "</p>" +
+      '<h3 class="bn-matrix__title">' + esc(m.title) + "</h3>" +
+      '<p class="bn-matrix__sub">' + esc(m.sub) + "</p></div>" +
+      '<ul class="bn-matrix__legend"><li><i class="bn-dot bn-dot--mfg"></i>' + esc(m.mfg) + '</li><li><i class="bn-dot bn-dot--dist"></i>' + esc(m.dist) + "</li></ul></div>";
+    html += '<div class="bn-matrix__colhead" aria-hidden="true"><span>' + esc(m.colCountry) + "</span><span>" + esc(m.colTotal) + "</span><span>" + esc(m.colType) + "</span><span>" + esc(m.colInd) + "</span></div>";
+    html += '<div class="bn-matrix__rows">' + matrixRowHtml("ALL", lang);
+    NODES.forEach(function (n) { html += matrixRowHtml(n.code, lang); });
+    html += "</div>";
+    html += '<div class="bn-matrix__extra"><span class="bn-matrix__extra-head">' + flagHtml("JP") + "<b>" + esc(m.extraTitle) + "</b> · " + esc(m.extraCount) + "</span>" +
+      JP_EXTRA.items.map(function (it) {
+        return '<span class="bn-ind"><span class="bn-ind__n">' + esc(lang === "en" ? it.en : it.ko) + "</span><b>" + fmt(it.n) + "</b></span>";
+      }).join("") +
+      '<span class="bn-matrix__extra-note">' + esc(m.extraNote) + "</span></div>";
     el.innerHTML = html;
   }
 
@@ -357,7 +528,7 @@
         esc(name + " · " + fmt(n.total) + " " + s.unit) + '"';
       var badge = n.inquiry ? '<span class="bn-badge">' + esc(s.jpBadge) + "</span>" : "";
       return "<" + tag + ' class="bn-bar-row' + (on ? " is-active" : "") + '"' + attrs + ">" +
-        '<span class="bn-bar-row__id"><span class="bn-code">' + n.code + "</span>" +
+        '<span class="bn-bar-row__id">' + flagHtml(n.code) + '<span class="bn-code">' + n.code + "</span>" +
         '<span class="bn-bar-row__name">' + esc(name) + "</span>" + badge + "</span>" +
         '<span class="bn-bar-row__track" aria-hidden="true">' +
         (n.s > 0 ? '<span class="bn-bar-row__seg" style="width:' + w(n.s) + ';background:#1428A0"></span>' : "") +
@@ -396,6 +567,11 @@
       b.classList.toggle("is-active", on);
       if (b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    qsa(root, ".bn-matrix__row").forEach(function (b) {
+      var on = b.getAttribute("data-code") === st.selected;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
   }
 
   function renderAll(root, lang) {
@@ -404,6 +580,7 @@
     renderMap(root, lang);
     if (st.variant === "full") renderDetail(root, lang);
     renderBars(root, lang);
+    if (st.variant === "full") renderMatrix(root, lang);
     syncState(root);
   }
 
@@ -422,7 +599,7 @@
       var t = e.target;
       var el = t && t.closest ? t.closest("[data-code]") : null;
       if (!el || !root.contains(el)) return;
-      if (el.closest("[data-bn-chips]") || el.closest(".bn-nodes") || el.closest(".bn-bars")) {
+      if (el.closest("[data-bn-chips]") || el.closest(".bn-nodes") || el.closest(".bn-bars") || el.closest("[data-bn-matrix]")) {
         select(root, el.getAttribute("data-code"));
       }
     });

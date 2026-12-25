@@ -1,4 +1,4 @@
-# ORDERMATE (오더메이트) — B2B 판로 개척 · 오더 성사 플랫폼
+# ORDERMATE (오더메이트) — 산업 B2B 수출 · RFQ 매칭 플랫폼
 # 사이트: https://ordermate.io.kr/
 
 User-agent: *

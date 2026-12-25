@@ -1,7 +1,19 @@
 # 오더메이트 (ORDERMATE) 공식 홈페이지
 
-B2B 판로 개척 · 오더 성사 플랫폼 **오더메이트(ORDERMATE)** 의 공식 랜딩 페이지입니다.
-(엑스포메이트 패밀리 브랜드 / 운영: 글로벌씨엔에스 · 주식회사 ABB)
+**산업 B2B 해외 수출·RFQ 매칭 플랫폼 오더메이트(ORDERMATE)** 의 공식 홈페이지입니다.
+(Global CNS 패밀리 / 운영: 글로벌씨엔에스)
+
+> **2026-12-25 산업군 B2B 전면 리뉴얼** — K-뷰티 사업은 세이지랩(`https://sagelab.kr/`)으로 분리되었습니다.
+> - `index.html` — 산업 B2B 랜딩 전면 리뉴얼 (3대 산업군: 금형·핫러너·사출 / 정밀가공·판금 / 산업용 장비·소재·3D프린팅, KO/EN 전환)
+> - `factory/index.html` — 국내 제조사·공장용 **1장 영문·일문 캐파·스펙·납기 시트 접수폼**
+> - `rfq/index.html` — 해외 바이어용 **RFQ(견적 요청) 매칭 폼** (영어 기본, 한국어 전환)
+> - `kbeauty/`, `everytoktok/`, `dearyoucosmetic/` — 세이지랩(`https://sagelab.kr/`) 이동 안내(meta refresh + 링크) 페이지
+> - `blog/index.html` — 산업 수출 실무 글 7편 중심으로 개편, K-뷰티·K-푸드·K-패션 글 12편은 아카이브(파일 유지, 404 방지)
+> - `assets/css/industrial.css`, `assets/js/industrial.js` — 리뉴얼 스타일·인터랙션(KO/EN 전환, 폼 접수)
+> - `assets/img/industry/` — 자연광 산업 현장 이미지 6종 + OG 이미지(`og-ordermate-industrial.png`)
+> - 롤백 태그: `backup-before-industrial-renewal-20261225`
+>
+> 아래 표는 2026-12-19 초기 구축 당시의 기록입니다.
 
 - 라이브(공식 도메인): https://ordermate.io.kr/ (GitHub Pages: `ecoceo32-coder/ordermate`, `main` 브랜치 루트)
 - 임시 주소: https://ecoceo32-coder.github.io/ordermate/ (CNAME 연결로 https://ordermate.io.kr/ 로 이동)

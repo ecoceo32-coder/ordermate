@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="assets/css/industrial.css">
+<link rel="stylesheet" href="assets/css/buyer-network.css">
 <link rel="preload" as="image" href="assets/img/industry/hero-workshop.jpg" fetchpriority="high">
 <script>document.documentElement.className += " js";</script>
 <script type="application/ld+json">
@@ -353,6 +354,86 @@
     </div>
   </section>
 
+  <!-- ================= BUYER NETWORK (7 countries · 1,206 buyers) ================= -->
+  <section class="section bn-section" id="network" aria-labelledby="bnTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-en="Buyer Network · 7 countries">Buyer Network · 7개국 산업 바이어 네트워크</p>
+        <h2 class="h2" id="bnTitle" data-en-html="<span class='accent'>1,206 verified buyers in 7 countries</span>,<br>contacted 1:1 to match your factory.">이미 확보한 <span class="accent">7개국 바이어 1,206곳</span>,<br>공장의 캐파에 맞춰 1:1로 컨택합니다.</h2>
+        <p class="lead" data-en="A direct-email database of overseas industrial buyers across 7 countries, built around our three industry axes — mold, hot runner and injection molding; precision machining and sheet metal; industrial equipment, materials and 3D printing. Only publicly listed emails verified for format, duplicates, bounces and MX records are counted.">금형·핫러너·사출, 정밀가공·판금, 산업용 장비·소재·3D프린팅 — 3대 산업군에 맞춰 해외 바이어의 공개 이메일을 직접 검증한 7개국 DB입니다. 형식·중복·반송·MX 검증을 통과한 곳만 집계했습니다.</p>
+      </div>
+
+      <div class="bn-kpis">
+        <article class="bn-kpi">
+          <p class="bn-kpi__k" data-en="Verified network">검증 네트워크</p>
+          <p class="bn-kpi__v" data-en-html="<strong>7</strong> countries"><strong>7</strong>개국</p>
+          <p class="bn-kpi__d" data-en="Public emails verified for format, duplicates, bounces and MX records">공개 이메일을 형식·중복·반송·MX까지 검증</p>
+        </article>
+        <article class="bn-kpi">
+          <p class="bn-kpi__k" data-en="Direct-contact buyers">직접 컨택 바이어</p>
+          <p class="bn-kpi__v" data-en-html="<strong>1,206</strong> buyers"><strong>1,206</strong>곳</p>
+          <p class="bn-kpi__d" data-en="Direct-email verified database across 7 countries">7개국 직접 이메일 검증 DB</p>
+        </article>
+        <article class="bn-kpi">
+          <p class="bn-kpi__k" data-en="Core mold &amp; injection">핵심 금형·사출 실수요</p>
+          <p class="bn-kpi__v" data-en-html="<strong>309</strong> buyers"><strong>309</strong>곳</p>
+          <p class="bn-kpi__d" data-en="S-grade manufacturers and purchasing desks for molds, hot runners and molding">S급 — 금형·핫러너·사출 실수요 제조사·구매 창구</p>
+        </article>
+        <article class="bn-kpi bn-kpi--accent">
+          <p class="bn-kpi__k" data-en="Upfront fixed cost">초기 고정비</p>
+          <p class="bn-kpi__v" data-en-html="<strong>0</strong> KRW"><strong>0</strong>원</p>
+          <p class="bn-kpi__d" data-en="No listing fee · 5–10% success fee only on confirmed orders">입점비 0원 · 성사 시 성공보수 5~10%</p>
+        </article>
+      </div>
+
+      <div class="bn-board" data-bn-root data-bn-variant="full">
+        <div class="bn-chips" role="group" aria-label="국가 선택" data-bn-chips></div>
+        <div class="bn-grid">
+          <div class="bn-map-wrap">
+            <div class="bn-map" data-bn-map></div>
+            <div class="bn-map-legend">
+              <span><i class="bn-swatch bn-swatch--hub"></i><span data-en="Seoul hub">서울 허브</span></span>
+              <span><i class="bn-swatch bn-swatch--s"></i><span data-en="S · Core mold &amp; injection">S급 · 핵심 금형·사출</span></span>
+              <span><i class="bn-swatch bn-swatch--a"></i><span data-en="A · Machining, sheet metal &amp; distribution">A급 · 정밀가공·판금·유통</span></span>
+              <span><i class="bn-swatch bn-swatch--b"></i><span data-en="B · Equipment, materials &amp; 3D printing">B급 · 산업용 장비·소재·3D프린팅</span></span>
+              <span class="bn-map-legend__note" data-en="Pin size = verified buyers">원 크기 = 검증 바이어 수</span>
+            </div>
+          </div>
+          <aside class="bn-detail" data-bn-detail aria-live="polite" aria-label="국가별 바이어 상세" data-en-aria="Country buyer detail"></aside>
+        </div>
+
+        <div class="bn-chart">
+          <div class="bn-chart__head">
+            <div>
+              <h3 class="bn-chart__title" data-en="Grade mix by country — 7 countries at a glance">국가별 등급 구성 — 7개국 한눈에 비교</h3>
+              <p class="bn-chart__sub" data-en="1,206 direct-email verified buyers · select a bar for country detail">직접 이메일 검증 1,206곳 · 막대를 누르면 해당 국가 상세 보기</p>
+            </div>
+            <ul class="bn-legend" aria-label="등급 범례" data-en-aria="Grade legend">
+              <li><i class="bn-swatch bn-swatch--s"></i>S</li>
+              <li><i class="bn-swatch bn-swatch--a"></i>A</li>
+              <li><i class="bn-swatch bn-swatch--b"></i>B</li>
+            </ul>
+          </div>
+          <div class="bn-bars" data-bn-bars></div>
+        </div>
+
+        <div class="bn-notes">
+          <p data-en-html="<b>Basis:</b> consolidated dataset as of 25 December 2026 — 1,206 buyers with publicly listed emails verified for format, duplicates, bounces and MX records. Buyer identities and contacts are not published; we select and contact buyers 1:1 by process, item and quantity."><b>집계 기준:</b> 2026. 12. 25 통합 정제본 — 공개 이메일 형식·중복·반송·MX 검증을 마친 1,206곳. 바이어 개인정보·연락처는 비공개이며, 품목·공정·수량에 맞춰 선별해 1:1로 컨택합니다.</p>
+          <p data-en-html="<b>Japan:</b> Japanese companies rarely publish direct emails, so beyond 11 directly verified emails we hold 1,867 companies reachable via official inquiry forms. The inquiry-form count is tracked separately and is not included in the 1,206 direct-email total."><b>일본 별도 집계:</b> 직접 이메일 공개가 적어 직접 검증 11곳 외에 공식 문의폼 경유 1,867곳을 확보했습니다. 문의폼 경유분은 위 직접 이메일 1,206곳에 포함되지 않습니다.</p>
+        </div>
+      </div>
+
+      <p class="visually-hidden" data-en="Direct-email verified buyer counts by country — India 558 (S 80, A 140, B 338); Türkiye 207 (S 88, A 93, B 26); United States 177 (S 58, A 53, B 66); Mexico 91 (S 7, A 18, B 66); Vietnam 82 (S 43, A 39, B 0); Poland 80 (S 31, A 37, B 12); Japan 11 (S 2, A 2, B 7), plus 1,867 companies via official inquiry forms tracked separately. S-grade 309, A-grade 382, B-grade 515.">국가별 직접 이메일 검증 바이어 수 — 인도 558곳(S 80 · A 140 · B 338), 튀르키예 207곳(S 88 · A 93 · B 26), 미국 177곳(S 58 · A 53 · B 66), 멕시코 91곳(S 7 · A 18 · B 66), 베트남 82곳(S 43 · A 39 · B 0), 폴란드 80곳(S 31 · A 37 · B 12), 일본 11곳(S 2 · A 2 · B 7) + 공식 문의폼 1,867곳(별도 집계). S급 309 · A급 382 · B급 515.</p>
+
+      <div class="bn-cta">
+        <p data-en-html="<strong>Start with your factory capability sheet.</strong> We select buyers from this network whose process, material and quantity match, and contact them 1:1. Intake and screening are free."><strong>공장 캐파 시트를 먼저 등록하세요.</strong> 이 네트워크에서 공정·소재·수량이 맞는 바이어를 선별해 1:1로 컨택합니다. 접수·심사는 무료입니다.</p>
+        <div class="bn-cta__actions">
+          <a class="btn btn--primary btn--lg" href="factory/" data-en="Register your factory capability sheet — free">공장 캐파 시트 무료 등록</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= AUDIENCE ================= -->
   <section class="section" id="who" aria-labelledby="whoTitle">
     <div class="wrap">
@@ -606,6 +687,7 @@
         <li><a href="#industries" data-en="Industries">산업군</a></li>
         <li><a href="#why" data-en="Why OrderMate">왜 오더메이트</a></li>
         <li><a href="#process" data-en="Process">프로세스</a></li>
+        <li><a href="#network" data-en="Buyer network">바이어 네트워크</a></li>
         <li><a href="#pricing" data-en="Fee structure">비용 구조</a></li>
         <li><a href="#faq" data-en="FAQ">FAQ</a></li>
         <li><a href="factory/" data-en="Factory capability sheet">공장 캐파 시트 접수</a></li>
@@ -653,5 +735,6 @@
 
 <script src="assets/js/intake.js"></script>
 <script src="assets/js/industrial.js"></script>
+<script src="assets/js/buyer-network.js"></script>
 </body>
 </html>

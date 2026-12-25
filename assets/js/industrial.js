@@ -108,6 +108,9 @@
       var de = body.getAttribute("data-desc-en");
       if (dk && de) desc.setAttribute("content", en ? de : dk);
     }
+    try {
+      document.dispatchEvent(new CustomEvent("om:langchange", { detail: { lang: lang } }));
+    } catch (err) {}
   }
 
   if (langButtons.length) {

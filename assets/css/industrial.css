@@ -1134,8 +1134,10 @@ body.nav-open .navtoggle span:nth-child(3) {
 }
 .footer .brand__logo {
   height: 38px;
-  filter: brightness(0) invert(1);
-  opacity: 0.95;
+  /* Dark footer uses the CNS | ORDER MATE dark-background CI PNG as-is
+     (royal-blue CNS box + white wordmark + white caption). Never invert it. */
+  filter: none;
+  opacity: 1;
 }
 .footer__desc {
   margin-top: 16px;

@@ -13,6 +13,12 @@
 > - `assets/img/industry/` — 자연광 산업 현장 이미지 6종 + OG 이미지(`og-ordermate-industrial.png`)
 > - 롤백 태그: `backup-before-industrial-renewal-20261225`
 >
+> **2026-12-26 Japan Sourcing 페이지(`/japan/`) 추가**
+> - `japan/index.html` — 일본 중소·중견 전문 메이커(마치코바) 정밀 부품 소싱 랜딩 (일본어 기본, 日本語 | 한국어 | EN 전환, Noto Sans JP 로컬 폰트, 6대 품목, 원스톱 패키지, 4단계 절차, 소싱 의뢰 폼)
+> - 폼: 공용 Google Apps Script `homepage-intake` (`site: ordermate`, `form: 일본 정밀 부품 소싱 의뢰 (Japan Sourcing)`, `source: japan-sourcing`) → `홈페이지_통합_접수_DB`
+> - 상단 내비게이션(메인·하위 페이지 26개)에 `Japan Sourcing` 링크 추가. 9개 항목 대응 위해 `industrial.css` 내비 간격·브레이크포인트 조정(1020px 이하 햄버거)
+> - `sitemap.xml`에 `https://ordermate.io.kr/japan/` 추가
+>
 > 아래 표는 2026-12-19 초기 구축 당시의 기록입니다.
 
 - 라이브(공식 도메인): https://ordermate.io.kr/ (GitHub Pages: `ecoceo32-coder/ordermate`, `main` 브랜치 루트)

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>암호화 도구</title>
+<style>
+body{font-family:"Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;background:#F4F6FA;color:#151922;margin:0;padding:26px;font-size:14px}
+.card{max-width:760px;margin:0 auto;background:#fff;border:1px solid #DFE4EE;border-radius:14px;padding:22px 24px}
+h1{font-size:19px;margin:0 0 4px}
+p{color:#4A5262;font-size:12.5px;margin:4px 0 14px}
+label{display:block;font-size:12px;font-weight:800;color:#4A5262;margin:12px 0 4px}
+input[type=file],input[type=password]{width:100%;box-sizing:border-box;border:1.5px solid #DFE4EE;border-radius:8px;padding:8px 10px;font-size:13px}
+button{margin-top:14px;border:0;border-radius:8px;background:#1428A0;color:#fff;font-weight:800;font-size:13px;padding:10px 16px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+pre{background:#F8F9FC;border:1px solid #DFE4EE;border-radius:8px;padding:10px 12px;font-size:12px;white-space:pre-wrap;word-break:break-all;margin-top:12px}
+.ok{color:#0F7B4F;font-weight:800}
+.bad{color:#B3261E;font-weight:800}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>암호화 도구 (임시 · 작업 후 삭제)</h1>
+  <p>업로드한 평문 JSON을 이 브라우저 안에서만 PBKDF2-SHA256(150,000회) + AES-256-GCM 으로 암호화하고 라운드트립을 검증합니다. 파일은 서버로 전송되지 않습니다.</p>
+  <label for="f">평문 페이로드 JSON 파일</label>
+  <input id="f" type="file" accept="application/json,.json">
+  <label for="pw">비밀번호</label>
+  <input id="pw" type="password" autocomplete="off" placeholder="관리자 비밀번호">
+  <div><button id="go">암호화 및 검증 실행</button> <button id="dl" disabled>결과 JSON 다운로드</button></div>
+  <pre id="out">대기 중…</pre>
+</div>
+<script>
+'use strict';
+var resultText = null, resultName = 'locked.json';
+function b64(bytes){ var s=''; for(var i=0;i<bytes.length;i++) s+=String.fromCharCode(bytes[i]); return btoa(s); }
+function hex(buf){ var b=new Uint8Array(buf), h=''; for(var i=0;i<b.length;i++) h+=('0'+b[i].toString(16)).slice(-2); return h; }
+function eq(a,b){ if(a.length!==b.length) return false; for(var i=0;i<a.length;i++) if(a[i]!==b[i]) return false; return true; }
+async function derive(pw, salt, iter, usage){
+  var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt:salt, iterations:iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, [usage]);
+}
+document.getElementById('go').onclick = async function(){
+  var out = document.getElementById('out'), dl = document.getElementById('dl'), go = document.getElementById('go');
+  resultText = null; dl.disabled = true;
+  try{
+    var fEl = document.getElementById('f'), pw = document.getElementById('pw').value;
+    if(!fEl.files || !fEl.files[0]) throw new Error('JSON 파일을 선택해 주세요.');
+    if(!pw) throw new Error('비밀번호를 입력해 주세요.');
+    go.disabled = true; out.textContent = '읽는 중…';
+    var name = fEl.files[0].name;
+    var buf = new Uint8Array(await fEl.files[0].arrayBuffer());
+    var text = new TextDecoder('utf-8').decode(buf);
+    JSON.parse(text); // valid JSON 확인
+    var ITER = 150000;
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    out.textContent = 'PBKDF2 키 유도 중… (150,000회)';
+    var encKey = await derive(pw, salt, ITER, 'encrypt');
+    var ctBuf = await crypto.subtle.encrypt({name:'AES-GCM', iv:iv, tagLength:128}, encKey, buf.buffer);
+    var ct = new Uint8Array(ctBuf);
+    var sha = hex(await crypto.subtle.digest('SHA-256', buf));
+    out.textContent = '복호화 라운드트립 검증 중…';
+    var decKey = await derive(pw, salt, ITER, 'decrypt');
+    var ptBuf = await crypto.subtle.decrypt({name:'AES-GCM', iv:iv, tagLength:128}, decKey, ct);
+    var pt = new Uint8Array(ptBuf);
+    if(!eq(pt, buf)) throw new Error('라운드트립 불일치');
+    var sha2 = hex(await crypto.subtle.digest('SHA-256', pt));
+    if(sha2 !== sha) throw new Error('해시 불일치');
+    // 오답 거부 확인
+    var badKey = await derive(pw + '\u0000x', salt, 1000, 'decrypt');
+    var wrongRejected = false;
+    try{ await crypto.subtle.decrypt({name:'AES-GCM', iv:iv, tagLength:128}, badKey, ct); }catch(e){ wrongRejected = true; }
+    var bundle = {v:1, alg:'AES-256-GCM', kdf:'PBKDF2-SHA256', iter:ITER, salt:b64(salt), iv:b64(iv), ct:b64(ct), sha256:sha, bytes:buf.length, name:name};
+    resultText = JSON.stringify(bundle);
+    resultName = 'locked_' + name.replace(/[^A-Za-z0-9._-]/g,'_');
+    out.innerHTML = '<span class="ok">완료: ' + name + '</span>\n원본 ' + buf.length + ' bytes · 암호문 ' + ct.length + ' bytes · iter ' + ITER + '\nsha256 ' + sha + '\n라운드트립 일치: OK · 오답 비밀번호 거부: ' + (wrongRejected ? 'OK' : 'FAIL');
+    dl.disabled = false;
+  }catch(err){
+    out.innerHTML = '<span class="bad">오류: ' + String(err && err.message || err) + '</span>';
+  }finally{ go.disabled = false; }
+};
+document.getElementById('dl').onclick = function(){
+  if(!resultText) return;
+  var blob = new Blob([resultText], {type:'application/json'});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = resultName;
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+};
+</script>
+</body>
+</html>

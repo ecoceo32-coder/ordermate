@@ -3,34 +3,44 @@
 
 User-agent: *
 Allow: /
+Disallow: /admin/
 
 # 검색 엔진
 User-agent: Googlebot
 Allow: /
+Disallow: /admin/
 
 User-agent: Yeti
 Allow: /
+Disallow: /admin/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin/
 
 User-agent: Daumoa
 Allow: /
+Disallow: /admin/
 
 # AI 검색·답변 크롤러
 User-agent: GPTBot
 Allow: /
+Disallow: /admin/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /admin/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /admin/
 
 Sitemap: https://ordermate.io.kr/sitemap.xml

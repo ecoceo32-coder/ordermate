@@ -822,48 +822,86 @@ body.nav-open .navtoggle span:nth-child(3) {
   gap: 10px;
 }
 
-/* ---------- Process ---------- */
-.proc-grid {
+/* ---------- Process (4-step cards · NotebookLM illustrations) ---------- */
+.proc-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
 }
-.proc-card {
+.proc-step {
+  display: flex;
+  flex-direction: column;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 26px 24px;
+  border-top: 3px solid var(--cobalt);
+  border-radius: 6px 6px 16px 16px;
+  padding: 14px 14px 24px;
   box-shadow: var(--shadow);
 }
-.proc-card__n {
+.proc-step__fig {
+  margin: 0;
+  aspect-ratio: 520 / 460;
+  border-radius: 12px;
+  background: var(--cobalt-soft);
+  border: 1px solid rgba(19, 33, 60, 0.06);
+  overflow: hidden;
+}
+.proc-step__fig img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.proc-step__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.proc-step__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(184, 92, 43, 0.3);
+  color: #a24f22;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.proc-step__kicker {
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+}
+.proc-step h3 {
+  margin-top: 12px;
+  font-size: 18.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.proc-step__meta {
+  margin-top: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.5;
   color: var(--cobalt);
 }
-.proc-card h3 {
-  margin-top: 12px;
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.4;
-  color: var(--ink);
-  letter-spacing: -0.02em;
-}
-.proc-card p {
-  margin-top: 10px;
+.proc-step__desc {
+  margin-top: 9px;
   font-size: 14px;
   line-height: 1.72;
   color: var(--text-2);
-}
-.proc-card__tag {
-  display: inline-block;
-  margin-top: 16px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--cobalt);
-  background: var(--cobalt-soft);
-  padding: 4px 9px;
-  border-radius: 999px;
 }
 
 /* ---------- Pricing ---------- */
@@ -1955,8 +1993,8 @@ body.nav-open .navtoggle span:nth-child(3) {
     border-top: 1px solid rgba(230, 237, 248, 0.14);
   }
   .flow,
-  .proc-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .proc-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .flow__step:nth-child(2)::after {
     display: none;
@@ -2118,8 +2156,11 @@ body.nav-open .navtoggle span:nth-child(3) {
   .ind-grid,
   .ins-grid,
   .flow,
-  .proc-grid {
+  .proc-steps {
     grid-template-columns: 1fr;
+  }
+  .proc-step__fig {
+    max-width: 250px;
   }
   .flow__step::after {
     display: none;
